@@ -934,13 +934,14 @@ def ia():
         extra_ld={"image": BASE + "assets/img/work/ia-pendientes-1600.webp", "keywords": "IA aplicada, Claude Code, Autodesk Fusion, impresión 3D, Bambu Lab A1, pixel art, desarrollo web"},
         lightbox_on=True,
         crumb_parent=("IA", "AI", "index.html#ia"),
+        nav="ai",
     )
 
 
 # =====================================================================
 # CASE STUDY helper
 # =====================================================================
-def case_page(*, scripts=(), file, title, h1, lede, eyebrow, facts, cover, toc, body, prev, nxt, desc_es, desc_en, title_en, extra_ld=None, lightbox_on=False, crumb_parent=("Proyectos", "Work", "index.html#trabajo")):
+def case_page(*, scripts=(), file, title, h1, lede, eyebrow, facts, cover, toc, body, prev, nxt, desc_es, desc_en, title_en, extra_ld=None, lightbox_on=False, crumb_parent=("Proyectos", "Work", "index.html#trabajo"), nav="work"):
     crumbs = [("Inicio", "Home", "index.html"), crumb_parent, (title, title, file)]
     art = {
         "@type": "CreativeWork",
@@ -961,7 +962,7 @@ def case_page(*, scripts=(), file, title, h1, lede, eyebrow, facts, cover, toc, 
         ld_json=ld(PERSON, crumbs_ld([("Inicio", "index.html"), (crumb_parent[0], crumb_parent[2]), (title, file)]), art),
         og_type="article",
     )
-    out += header("work")
+    out += header(nav)
     facts_html = "".join(f"<div><dt>{L(a, b)}</dt><dd>{c}</dd></div>" for a, b, c in facts)
     toc_html = "".join(f'<li><a href="#{i}">{L(es, en)}</a></li>' for i, es, en in toc)
     out += f"""<main id="main" tabindex="-1">

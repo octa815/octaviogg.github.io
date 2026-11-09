@@ -120,7 +120,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.hasAttribute("data-open")) { setMenu(false); menuBtn.focus(); }
     });
-    matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && setMenu(false));
+    matchMedia("(min-width: 1101px)").addEventListener("change", (e) => e.matches && setMenu(false));
   }
 
   // ---- Pixel octopus that trails the cursor (mouse only) ------------------
@@ -220,20 +220,40 @@
     links.forEach((a) => {
       const id = decodeURIComponent(a.hash.slice(1));
       const sec = id && document.getElementById(id);
-      if (sec) map.set(sec, a);
+      if (!sec) return;
+      if (!map.has(sec)) map.set(sec, []);
+      map.get(sec).push(a);
     });
     if (!map.size) return;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         links.forEach((l) => l.classList.remove("is-active"));
-        map.get(e.target).classList.add("is-active");
+        map.get(e.target).forEach((l) => l.classList.add("is-active"));
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     map.forEach((_, sec) => io.observe(sec));
   }
-  trackActive($$('.site-nav a[href^="#"]'));
+  // Home page: header nav, desktop rail and mobile tab bar follow the scroll.
+  if ($(".rail")) trackActive($$(".site-nav a, .rail a, .tabbar a").filter((a) => a.hash));
   trackActive($$(".toc a"));
+
+  // ---- Hero: the pixel grid lights up around the pointer (mouse only) ------
+  const hero = $(".hero");
+  const pixels = $(".hero-pixels");
+  if (hero && pixels && matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion.matches) {
+    let raf = 0, hx = 0, hy = 0;
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hx = e.clientX - r.left; hy = e.clientY - r.top;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        pixels.style.setProperty("--mx", hx + "px");
+        pixels.style.setProperty("--my", hy + "px");
+        raf = 0;
+      });
+    }, { passive: true });
+  }
 
   // ---- Skeletons: fade media in once decoded ------------------------------
   $$(".skel img").forEach((img) => {

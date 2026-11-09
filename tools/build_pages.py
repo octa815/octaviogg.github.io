@@ -13,7 +13,7 @@ LINKEDIN = "https://www.linkedin.com/in/octagg"
 GITHUB = "https://github.com/octa815"
 ITCH = "https://pocketboy-games.itch.io/towerhero"
 PHONE_WA = "34694455979"
-V = "20260923e"  # cache-busting for css/js
+V = "20261109a"  # cache-busting for css/js
 
 from urllib.parse import quote
 MSG_ES = "Hola Octavio, he visto tu portfolio y me encantaría contratarte ;)"
@@ -104,6 +104,10 @@ def icon(name, cls=""):
         "alert": '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>',
         "close": '<path d="M6 6l12 12M18 6 6 18"/>',
         "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+        "home": '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',
+        "grid": '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+        "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.5 6.5l2.5 2.5M15 15l2.5 2.5M17.5 6.5 15 9M9 15l-2.5 2.5"/>',
+        "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
         "play": '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
     }
     brands = {
@@ -131,7 +135,8 @@ PERSON = {
     "homeLocation": {"@type": "Place", "name": "Elda, Alicante, España"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad de Alicante", "url": "https://www.ua.es"},
     "knowsLanguage": ["es", "en"],
-    "knowsAbout": ["Desarrollo de videojuegos", "C++", "OpenGL", "Ensamblador Z80", "Gestión de proyectos", "React", "Node.js", "Blender", "Superresolución con IA"],
+    "knowsAbout": ["Desarrollo de videojuegos", "C++", "OpenGL", "Ensamblador Z80", "Gestión de proyectos", "React", "Node.js", "Blender", "Superresolución con IA", "Ingeniería de IA", "Impresión 3D", "Autodesk Fusion"],
+    "hasCredential": {"@type": "EducationalOccupationalCredential", "name": "AI Engineer for Developers Associate", "credentialCategory": "certification", "recognizedBy": {"@type": "Organization", "name": "DataCamp"}, "url": "https://www.datacamp.com/certificate/AIEDA0019761862659"},
     "sameAs": [LINKEDIN, GITHUB, ITCH],
 }
 
@@ -199,7 +204,9 @@ def header(active=""):
 
     items = [
         ("index.html#trabajo", "Proyectos", "Work", "work"),
+        ("index.html#ia", "IA", "AI", "ai"),
         ("index.html#sobre-mi", "Sobre mí", "About", "about"),
+        ("index.html#formacion", "Formación", "Education", "edu"),
         ("index.html#faq", "FAQ", "FAQ", "faq"),
         ("elements.html", "Archivo", "Archive", "archive"),
         ("index.html#contacto", "Contacto", "Contact", "contact"),
@@ -235,12 +242,13 @@ def header(active=""):
 
 
 def footer(mobile_cta=True):
-    cta = ""
-    if mobile_cta:
-        cta = f"""<div class="mobile-cta" aria-label="{'Acciones rápidas'}" data-en-aria-label="Quick actions" data-es-aria-label="Acciones rápidas" role="region">
-  <a class="btn btn--primary" href="index.html#contacto">{L("Escríbeme", "Get in touch")}</a>
-  <a class="btn" href="cv_octavio_gregorio.pdf" download>{icon("download")}CV</a>
-</div>"""
+    cta = f"""<nav class="tabbar" aria-label="Navegación rápida" data-es-aria-label="Navegación rápida" data-en-aria-label="Quick navigation">
+  <a href="index.html#inicio">{icon("home")}<span>{L("Inicio", "Home")}</span></a>
+  <a href="index.html#trabajo">{icon("grid")}<span>{L("Proyectos", "Work")}</span></a>
+  <a href="index.html#ia">{icon("spark")}<span>{L("IA", "AI")}</span></a>
+  <a href="index.html#sobre-mi">{icon("user")}<span>{L("Sobre mí", "About")}</span></a>
+  <a class="tab-cta" href="index.html#contacto">{icon("mail")}<span>{L("Contacto", "Contact")}</span></a>
+</nav>"""
     return f"""<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -254,6 +262,7 @@ def footer(mobile_cta=True):
           <li><a href="tfg-superresolucion.html">{L("TFG: superresolución con IA", "Thesis: AI super-resolution")}</a></li>
           <li><a href="castle-of-shadows.html">Castle of Shadows</a></li>
           <li><a href="tower-hero.html">Tower Hero</a></li>
+          <li><a href="ia.html">{L("Cómo trabajo con IA", "How I work with AI")}</a></li>
           <li><a href="elements.html">{L("Archivo de ficheros", "File archive")}</a></li>
         </ul>
       </nav>
@@ -359,6 +368,11 @@ def write(name, content):
 # =====================================================================
 # INDEX
 # =====================================================================
+DATACAMP = "https://www.datacamp.com/certificate/AIEDA0019761862659"
+WEB_PELU = "https://peluqueriaoctavio.netlify.app"
+WEB_3DOCNA = "https://3docna.netlify.app"
+WEB_ZIROS = "https://zirosweb.netlify.app"
+
 FAQ = [
     ("¿Cuándo podrías empezar?", "When could you start?",
      "YA. Acabo de terminar el grado en 2026 y estoy disponible para incorporarme de inmediato.",
@@ -369,6 +383,9 @@ FAQ = [
     ("¿Has coordinado equipos de verdad?", "Have you actually led teams?",
      "En la carrera, sí, y de forma continuada: en Castle of Shadows (Zero Studios) y en Tower Hero (PocketBoy) coordiné al equipo durante todo el curso: reparto de tareas, prioridades y seguimiento de entregas. En casi todos los proyectos en grupo acabé haciendo ese papel. Aún no lo he hecho en una empresa, y es justo lo que busco.",
      "At university, yes, consistently: on Castle of Shadows (Zero Studios) and Tower Hero (PocketBoy) I coordinated the team for the whole year — task split, priorities and delivery tracking. I ended up in that role in almost every group project. I haven't done it inside a company yet, and that's exactly what I'm looking for."),
+    ("¿Cómo usas la IA en tu trabajo?", "How do you use AI in your work?",
+     'Como una herramienta más, con método: yo defino el problema y qué significa «terminado», la IA ejecuta (modela en Fusion, escribe scripts, monta webs) y yo verifico con medidas y pruebas antes de dar nada por bueno. Además tengo la certificación AI Engineer for Developers Associate de DataCamp. <a class="link" href="ia.html">Aquí están los ejemplos</a>.',
+     'As one more tool, with a method: I define the problem and what "done" means, the AI executes (models in Fusion, writes scripts, builds websites) and I verify with measurements and tests before calling anything finished. I also hold DataCamp\'s AI Engineer for Developers Associate certification. <a class="link" href="ia.html">The examples are here</a>.'),
     ("¿De qué va tu TFG?", "What was your thesis about?",
      'Casi todos los ordenadores modernos tienen una GPU dedicada y otra integrada que no se usa. Construí un sistema que le pasa cada frame a la integrada para reescalarlo con IA en tiempo real, sin tocar el juego. Obtuve una nota de 10 con mención a Matrícula de Honor. <a class="link" href="tfg-superresolucion.html">Aquí lo cuento entero</a>.',
      'Almost every modern computer has a dedicated GPU plus an integrated one that sits idle. I built a system that hands every frame to the integrated GPU to upscale it with AI in real time, without touching the game. It got a 10/10 with honours. <a class="link" href="tfg-superresolucion.html">Full write-up here</a>.'),
@@ -377,19 +394,108 @@ FAQ = [
      "Native Spanish since Grand Theft Auto: Vice City came out, and advanced English: I hold the official B2 (EOI) and completed the C1 course. I can work, write docs and run meetings in English."),
 ]
 
+# Formación y cursos. Para añadir un curso: una entrada más en esta lista.
+#   when        año o periodo
+#   name        (es, en)
+#   org         (es, en)
+#   note        (es, en) opcional
+#   url         enlace de verificación, opcional
+#   cred        ID de credencial, opcional
+#   featured    True = tarjeta grande (certificaciones verificables)
+CERTS = [
+    dict(when="2026", featured=True,
+         name=("AI Engineer for Developers Associate", "AI Engineer for Developers Associate"),
+         org=("DataCamp", "DataCamp"),
+         note=("Expedida en noviembre de 2026 · válida hasta noviembre de 2028", "Issued November 2026 · valid until November 2028"),
+         cred="AIEDA0019761862659", url=DATACAMP),
+    dict(when="2026",
+         name=("Grado en Ingeniería Multimedia", "BSc Multimedia Engineering"),
+         org=("Universidad de Alicante · Escuela Politécnica Superior", "University of Alicante · Polytechnic School")),
+    dict(when="2025–26",
+         name=("Prácticas y TFG en la EPS", "Internship & thesis at the EPS"),
+         org=("Superresolución con IA en GPU híbrida · 10, Matrícula de Honor", "AI super-resolution on hybrid GPUs · 10/10 with honours"),
+         href="tfg-superresolucion.html"),
+    dict(when="2020",
+         name=("B2 de inglés", "English B2"),
+         org=("EOI Elda · curso de C1 completado", "EOI Elda · C1 course completed")),
+    dict(when="2018–20",
+         name=("Bachillerato Tecnológico", "High school, technology track"),
+         org=("Colegio Sagrada Familia, Elda", "Colegio Sagrada Familia, Elda")),
+]
+
+
+def pic(name, alt_es, alt_en, w, h, sizes, eager=False, cls=""):
+    """<img> from assets/img/work/<name>-800/-1600.webp with ES/EN alt."""
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return (f'<img{c} src="assets/img/work/{name}-800.webp" srcset="{work(name)}" sizes="{sizes}" '
+            f'alt="{html.escape(alt_es)}" data-es-alt="{html.escape(alt_es)}" data-en-alt="{html.escape(alt_en)}" '
+            f'width="{w}" height="{h}" {load} decoding="async">')
+
+
+def web_card(*, i, name, host, url, shot, alt_es, alt_en, kick, desc):
+    """A live website: browser-framed screenshot + what it is + two links."""
+    return f"""<article class="ai-card" data-reveal style="--i:{i}">
+        <a class="browser" href="{url}" target="_blank" rel="noopener" aria-label="{name}: abrir la web" data-es-aria-label="{name}: abrir la web" data-en-aria-label="{name}: open the website">
+          <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><b>{host}</b></span>
+          <span class="browser-shot skel">{pic(shot, alt_es, alt_en, 800, 500, "(max-width: 760px) 82vw, 360px")}</span>
+        </a>
+        <div class="ai-body">
+          <p class="case-kicker">{kick}</p>
+          <h4 class="ai-title">{name}</h4>
+          <p class="case-desc">{desc}</p>
+          <p class="ai-links"><a class="link" href="{url}" target="_blank" rel="noopener">{L("Ver la web", "Visit the site")}{icon("ext", "go")}</a><a class="link" href="ia.html#webs">{L("Cómo se hizo", "How it was made")}{icon("arrow", "go")}</a></p>
+        </div>
+      </article>"""
+
+
+def certs_html():
+    feat, rows = [], []
+    for c in CERTS:
+        if c.get("featured"):
+            cred = f'<p class="cert-id"><span>{L("ID de credencial", "Credential ID")}</span> <code>{c["cred"]}</code></p>' if c.get("cred") else ""
+            btn = f'<a class="btn btn--ink" href="{c["url"]}" target="_blank" rel="noopener">{L("Verificar credencial", "Verify credential")}{icon("ext", "arrow")}</a>' if c.get("url") else ""
+            note = f'<p class="cert-note">{L(*c["note"])}</p>' if c.get("note") else ""
+            feat.append(f"""<article class="cert-card" data-reveal>
+        <div class="cert-top"><span class="cert-kind">{L("Certificación", "Certification")}</span><span class="cert-year">{c["when"]}</span></div>
+        <h3 class="cert-name">{L(*c["name"]) if c["name"][0] != c["name"][1] else c["name"][0]}</h3>
+        <p class="cert-org">{L(*c["org"]) if c["org"][0] != c["org"][1] else c["org"][0]}</p>
+        {note}
+        <div class="cert-foot">{cred}{btn}</div>
+        <span class="cert-seal" aria-hidden="true">{icon("check")}</span>
+      </article>""")
+        else:
+            name = L(*c["name"])
+            if c.get("href"):
+                name = f'<a class="link" href="{c["href"]}">{name}</a>'
+            org = L(*c["org"]) if c["org"][0] != c["org"][1] else f'<span>{c["org"][0]}</span>'
+            rows.append(f'<li data-reveal><span class="when">{c["when"]}</span><div><b>{name}</b>{org}</div></li>')
+    return "\n".join(feat), "\n".join(rows)
+
+
+SECTIONS = [
+    ("inicio", "00", "Inicio", "Home"),
+    ("trabajo", "01", "Proyectos", "Work"),
+    ("ia", "02", "IA", "AI"),
+    ("sobre-mi", "03", "Sobre mí", "About"),
+    ("formacion", "04", "Formación", "Education"),
+    ("faq", "05", "FAQ", "FAQ"),
+    ("contacto", "06", "Contacto", "Contact"),
+]
+
 
 def index():
     faq_ld = {
         "@type": "FAQPage",
         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a.split("<a")[0]).strip()}} for q, _, a, _ in FAQ],
     }
-    site_ld = {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Octavio Gregorio — Portfolio", "inLanguage": ["es", "en"], "publisher": {"@id": BASE + "#person"}}
+    site_ld = {"@type": "WebSite", "@id": BASE + "#website", "url": BASE, "name": "Octavio Gregorio — Portfolio", "inLanguage": ["es", "en", "zh-Hans"], "publisher": {"@id": BASE + "#person"}}
     out = head(
         path="index.html",
         title_es="Octavio Gregorio · Ingeniero Multimedia, Game Dev y Project Manager",
         title_en="Octavio Gregorio · Multimedia Engineer, Game Dev & Project Manager",
-        desc_es="Portfolio de Octavio Gregorio Guerrero, ingeniero multimedia en Elda (Alicante). Videojuegos en C++ y Z80, TFG de superresolución con IA (10, MH) y coordinación de equipos.",
-        desc_en="Portfolio of Octavio Gregorio Guerrero, multimedia engineer in Elda (Alicante, Spain). Games in C++ and Z80, AI super-resolution thesis (10/10) and team coordination.",
+        desc_es="Portfolio de Octavio Gregorio Guerrero, ingeniero multimedia en Elda (Alicante). Videojuegos en C++ y Z80, TFG de superresolución con IA (10, MH), coordinación de equipos e IA aplicada a modelado, impresión 3D y web.",
+        desc_en="Portfolio of Octavio Gregorio Guerrero, multimedia engineer in Elda (Alicante, Spain). Games in C++ and Z80, AI super-resolution thesis (10/10), team coordination and AI applied to 3D modelling, printing and web.",
         ld_json=ld(PERSON, site_ld, faq_ld),
         og_type="profile",
     )
@@ -398,26 +504,49 @@ def index():
         f"""<details data-reveal style="--i:{i}"><summary>{L(qe, qn)}<span class="plus" aria-hidden="true"></span></summary><div class="answer">{L(ae, an, "p")}</div></details>"""
         for i, (qe, qn, ae, an) in enumerate(FAQ)
     )
+    cert_feat, cert_rows = certs_html()
+    rail = "".join(f'<li><a href="#{sid}"><span class="rail-n">{n}</span><span class="rail-t">{L(es, en)}</span></a></li>' for sid, n, es, en in SECTIONS)
+    tick_items = [("Gestión de proyectos", "Project management"), ("C++", "C++"), ("Ensamblador Z80", "Z80 assembly"), ("OpenGL", "OpenGL"),
+                  ("IA aplicada", "Applied AI"), ("Impresión 3D", "3D printing"), ("Python", "Python"), ("React", "React"),
+                  ("Autodesk Fusion", "Autodesk Fusion"), ("Blender", "Blender"), ("Game Boy", "Game Boy"), ("Coordinación de equipos", "Team coordination")]
+    tick = "".join(f'<span>{L(a, b) if a != b else a}</span>' for a, b in tick_items)
+
+    webs = "\n".join([
+        web_card(i=0, name="3DOCNA", host="3docna.netlify.app", url=WEB_3DOCNA, shot="web-3docna",
+                 alt_es="Portada de la web de 3DOCNA: «Impreso capa a capa en Elda», con la mascota del negocio",
+                 alt_en="3DOCNA website home: “Printed layer by layer in Elda”, with the shop's mascot",
+                 kick=f'<span>2026</span><span>{L("Negocio propio", "Own business")}</span><span>{L("Web y producción", "Web & production")}</span>',
+                 desc=L("Mi pequeño negocio de impresión 3D en Elda, con Natalia: catálogo propio, pedidos personalizados y entrega en mano. Diseño, producción, clientes y la web.",
+                        "My small 3D-printing business in Elda, with Natalia: our own catalogue, custom orders and hand delivery. Design, production, customers and the website.")),
+        web_card(i=1, name="Peluquería Octavio", host="peluqueriaoctavio.netlify.app", url=WEB_PELU, shot="web-peluqueria",
+                 alt_es="Portada de la web de Peluquería Octavio: el logo en un círculo de pincel, rodeado de fotos de trabajos",
+                 alt_en="Peluquería Octavio website home: the logo inside a brush-stroke circle, surrounded by photos of their work",
+                 kick=f'<span>2026</span><span>{L("Negocio local", "Local business")}</span><span>Web</span>',
+                 desc=L("La web de una peluquería de Elda: servicios, galería de trabajos, carta de color y cita por WhatsApp.",
+                        "The website of a hair salon in Elda: services, a gallery of their work, a colour chart and booking over WhatsApp.")),
+        web_card(i=2, name="Ziros · La Alkazaba", host="zirosweb.netlify.app", url=WEB_ZIROS, shot="web-ziros",
+                 alt_es="Pantalla de bienvenida de la web de Ziros, La Alkazaba: Moros y Cristianos, Elda 2026",
+                 alt_en="Welcome screen of the Ziros (La Alkazaba) website: Moors and Christians festival, Elda 2026",
+                 kick=f'<span>2026</span><span>{L("Fiestas de Elda", "Elda festival")}</span><span>Web app</span>',
+                 desc=L("La web del cuartelillo Ziros para Moros y Cristianos 2026: menús de cada día, programa, comparsas y mapa.",
+                        "The website of the Ziros festival house for Moors and Christians 2026: daily menus, programme, troupes and map.")),
+    ])
+
     out += f"""<main id="main" tabindex="-1">
 
+<nav class="rail" aria-label="Secciones" data-es-aria-label="Secciones" data-en-aria-label="Sections"><ol>{rail}</ol></nav>
+
 <!-- HERO -->
-<section class="hero wrap" aria-labelledby="hero-title">
-  <div class="hero-grid">
-    <div>
-      <p class="status" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>{L("Disponible ahora · Elda, Alicante", "Available now · Elda, Alicante")}</p>
-      <h1 id="hero-title" class="display" data-enter style="--i:1">Octavio<br>Gregorio <span class="light">Guerrero</span></h1>
-      <p class="lede" data-enter style="--i:2">{L("Ingeniero multimedia. Programo, coordino equipos, organizo el trabajo y <em>me preocupo por el producto</em>.", "Multimedia engineer. I code, lead teams, organise the work and <em>care about the product</em>.")}</p>
-      <div class="hero-actions" data-enter style="--i:3" data-cta-trigger>
-        <a class="btn btn--primary" href="#contacto">{L("Escríbeme", "Get in touch")}{icon("arrow", "arrow")}<small class="tiny">{L("porfa :)", "please :)")}</small></a>
-        <a class="btn" href="cv_octavio_gregorio.pdf" download>{icon("download", "arrow-down")}{L("Descargar CV", "Download CV")}</a>
-      </div>
-      <p class="hero-note" data-enter style="--i:4">{icon("clock")}{L("Suelo responder en menos de 24 h", "I usually reply within 24 h")}</p>
-    </div>
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero-pixels" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="status" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>{L("Disponible ahora · Elda, Alicante", "Available now · Elda, Alicante")}</p>
+    <h1 id="hero-title" class="display hero-name" data-enter style="--i:1"><span class="hn hn-1">Octavio</span> <span class="hn hn-2">Gregorio</span> <span class="hn hn-3 light">Guerrero</span></h1>
     <figure class="portrait" data-enter>
       <div class="photo">
       <div class="frame">
         <picture>
-          <source type="image/webp" srcset="assets/img/octavio-480.webp 480w, assets/img/octavio-800.webp 800w" sizes="(max-width: 860px) 300px, 400px">
+          <source type="image/webp" srcset="assets/img/octavio-480.webp 480w, assets/img/octavio-800.webp 800w" sizes="(max-width: 760px) 150px, (max-width: 1100px) 300px, 360px">
           <img src="assets/img/octavio-800.jpg" alt="Retrato de Octavio Gregorio sonriendo, con gafas y camisa blanca" data-es-alt="Retrato de Octavio Gregorio sonriendo, con gafas y camisa blanca" data-en-alt="Portrait of Octavio Gregorio smiling, wearing glasses and a white shirt" width="800" height="1000" fetchpriority="high" decoding="async">
         </picture>
       </div>
@@ -425,14 +554,28 @@ def index():
       </div>
       <figcaption>{L("¡Hola! Soy yo, el pulpo es mi logo. Porque de Octavio… Octa… Oct… que sale 8… ¿lo pillas?… ¿no?… Bueno, pues soy yo :)", "Hi! That's me, and the octopus is my logo. Because Octavio… Octa… Oct… that's 8… get it?… no?… Well, anyway, that's me :)")}</figcaption>
     </figure>
+    <div class="hero-copy">
+      <p class="lede" data-enter style="--i:2">{L("Ingeniero multimedia. Programo, coordino equipos, organizo el trabajo y <em>me preocupo por el producto</em>.", "Multimedia engineer. I code, lead teams, organise the work and <em>care about the product</em>.")}</p>
+      <p class="hero-sub" data-enter style="--i:3">{L("Y uso la IA como una herramienta más: yo dirijo, ella ejecuta y yo verifico.", "And I use AI as one more tool: I direct, it executes and I verify.")}</p>
+      <div class="hero-actions" data-enter style="--i:4" data-cta-trigger>
+        <a class="btn btn--primary" href="#contacto">{L("Escríbeme", "Get in touch")}{icon("arrow", "arrow")}<small class="tiny">{L("porfa :)", "please :)")}</small></a>
+        <a class="btn" href="cv_octavio_gregorio.pdf" download>{icon("download", "arrow-down")}{L("Descargar CV", "Download CV")}</a>
+      </div>
+      <p class="hero-note" data-enter style="--i:5">{icon("clock")}{L("Suelo responder en menos de 24 h", "I usually reply within 24 h")}</p>
+    </div>
   </div>
 
+  <div class="wrap">
   <ul class="proof" aria-label="Datos destacados" data-es-aria-label="Datos destacados" data-en-aria-label="Highlights">
     <li data-enter style="--i:5"><strong>10 · MH</strong><span>{L("Nota del TFG, con mención a Matrícula de Honor", "Thesis grade, with a distinction (Matrícula de Honor)")}</span></li>
     <li data-enter style="--i:6"><strong>GBRetroDev'25</strong><span>{L("Participante oficial con un juego de Game Boy en Z80", "Official entry with a Game Boy game in Z80")}</span></li>
     <li data-enter style="--i:7"><strong>{L("Motor propio", "Own engine")}</strong><span>{L("Castle of Shadows: C++ y OpenGL, coordinando al equipo", "Castle of Shadows: C++ and OpenGL, leading the team")}</span></li>
-    <li data-enter style="--i:8"><strong>2026</strong><span>{L("Graduado en Ingeniería Multimedia (UA)", "BSc Multimedia Engineering (Univ. of Alicante)")}</span></li>
+    <li data-enter style="--i:8"><strong>AI Engineer</strong><span>{L("Certificación de DataCamp para desarrolladores, 2026", "DataCamp certification for developers, 2026")}</span></li>
+    <li data-enter style="--i:9"><strong>2026</strong><span>{L("Graduado en Ingeniería Multimedia (UA)", "BSc Multimedia Engineering (Univ. of Alicante)")}</span></li>
   </ul>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><div class="ticker-set">{tick}</div><div class="ticker-set">{tick}</div></div></div>
 </section>
 
 <!-- WORK -->
@@ -441,9 +584,10 @@ def index():
     <div class="section-head" data-reveal>
       <span class="num">01</span>
       <h2 id="work-title">{L("Proyectos elegidos", "Selected work")}</h2>
-      <p>{L("Tres proyectos de los que me siento orgulloso.", "Three projects I'm proud of.")}</p>
+      <p>{L("Por un lado, ingeniería y videojuegos. Por otro, lo que fabrico y las webs que levanto con IA.", "On one side, engineering and games. On the other, the things I make and the websites I build with AI.")}</p>
     </div>
 
+    <h3 class="group-head" data-reveal><span class="px" aria-hidden="true"></span>{L("Ingeniería y juegos", "Engineering & games")}</h3>
     <div class="cases">
       <a class="case-card case-card--wide" href="tfg-superresolucion.html" data-reveal>
         <div class="case-media skel">{img("assets/img/work/tfg-fsrcnn-1280.webp", "Minecraft con shaders reconstruido a 1080p por IA en la GPU integrada", 1280, 720, sizes="(max-width: 760px) 100vw, 620px").replace("<img ", "<img data-en-alt=\"Minecraft with shaders rebuilt to 1080p by AI on the integrated GPU\" ")}</div>
@@ -476,12 +620,24 @@ def index():
       </a>
     </div>
 
+    <h3 class="group-head group-head--ai" data-reveal><span class="px" aria-hidden="true"></span>{L("Fabricación y web con IA", "Making & web, with AI")}<span class="tag-ai">{L("Yo dirijo · la IA ejecuta · yo verifico", "I direct · AI executes · I verify")}</span></h3>
+
+    <a class="case-card case-card--wide case-card--flip" href="ia.html" data-reveal>
+      <div class="case-media skel">{pic("ia-pendientes", "Siete pendientes pixel art de Halloween con sus medidas: calavera, murciélago, fantasma, ojo sangrante, corazón atravesado, boca de vampiro y cuchillo", "Seven pixel-art Halloween earrings with their sizes: skull, bat, ghost, bleeding eye, dagger heart, vampire mouth and cleaver", 800, 600, "(max-width: 760px) 100vw, 620px")}</div>
+      <div class="case-body">
+        <p class="case-kicker"><span>2026</span><span>3DOCNA</span><span>{L("Diseño y fabricación", "Design & manufacturing")}</span></p>
+        <h3 class="case-title">{L("De la idea a la pieza impresa, con IA", "From idea to printed part, with AI")}</h3>
+        <p class="case-desc">{L("Piezas paramétricas en Fusion, series pixel art generadas por script y cada placa laminada y comprobada antes de imprimir. También lo que salió mal y cómo se corrigió.", "Parametric parts in Fusion, pixel-art series generated by script, and every plate sliced and checked before printing. Also what went wrong and how it was fixed.")}</p>
+        <span class="case-more">{L("Ver cómo trabajo con IA", "See how I work with AI")}{icon("arrow", "arrow")}</span>
+      </div>
+    </a>
+
+    <div class="ai-grid">
+      {webs}
+    </div>
+
     <h3 class="more-head" data-reveal>{L("Más proyectos", "More projects")}</h3>
     <ul class="more-list">
-      <li data-reveal><div class="more-row">
-        <span class="year">2026</span>
-        <div><h3>3DOCNA <span class="badge">{L("En construcción", "Work in progress")}</span></h3><p>{L("Mi pequeño negocio de impresión 3D: pedidos personalizados y catálogo propio en PLA, PETG y TPU. Diseño, producción y clientes.", "My small 3D-printing business: custom orders and an own catalogue in PLA, PETG and TPU. Design, production and customers.")}</p></div>
-        <span class="stack">Blender · OpenSCAD · Bambu Lab A1</span><span class="go" aria-hidden="true"></span></div></li>
       <li data-reveal><a class="more-row" href="https://github.com/octa815/UA_PixelDepot" target="_blank" rel="noopener">
         <span class="year">2025</span>
         <div><h3>PixelDepot</h3><p>{L("Gestor de assets para estudios de videojuegos, accesible (WCAG 2.1).", "Asset manager for game studios, built to WCAG 2.1.")}</p></div>
@@ -510,11 +666,41 @@ def index():
   </div>
 </section>
 
+<!-- AI -->
+<section class="section band" id="ia" aria-labelledby="ia-title">
+  <div class="band-pixels" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="num">02</span>
+      <h2 id="ia-title" class="band-title">{L("Yo dirijo. La IA ejecuta. <em>Yo verifico.</em>", "I direct. AI executes. <em>I verify.</em>")}</h2>
+      <p>{L("No uso la IA para que piense por mí, sino para llegar más lejos en menos tiempo: modelar piezas, preparar impresiones y levantar webs. El criterio, las medidas y la última palabra son míos.", "I don't use AI to think for me, but to get further in less time: modelling parts, preparing prints and building websites. The judgement, the measurements and the final say are mine.")}</p>
+    </div>
+
+    <ol class="loop">
+      <li data-reveal style="--i:0"><span class="loop-n">01</span><b>{L("Dirijo", "I direct")}</b><span>{L("Defino el problema, las medidas y qué significa «terminado» antes de pedir nada.", "I define the problem, the measurements and what “done” means before asking for anything.")}</span></li>
+      <li data-reveal style="--i:1"><span class="loop-n">02</span><b>{L("La IA ejecuta", "AI executes")}</b><span>{L("Un asistente con acceso a mis herramientas modela en Fusion, escribe los scripts y prepara los archivos.", "An assistant with access to my tools models in Fusion, writes the scripts and prepares the files.")}</span></li>
+      <li data-reveal style="--i:2"><span class="loop-n">03</span><b>{L("Verifico", "I verify")}</b><span>{L("Compruebo interferencias, mallas y laminado; imprimo una prueba y, si falla, se corrige con datos.", "I check interferences, meshes and slicing; I print a test and, if it fails, it gets fixed with data.")}</span></li>
+    </ol>
+
+    <ul class="evidence">
+      <li data-reveal style="--i:0"><span class="ev-k">{L("Modelar", "Modelling")}</span><strong>56</strong><p>{L("parámetros con nombre en el llavero NFC modular, y 10 pruebas de robustez antes de imprimir.", "named parameters in the modular NFC keyring, and 10 robustness tests before printing.")}</p></li>
+      <li data-reveal style="--i:1"><span class="ev-k">{L("Imprimir", "Printing")}</span><strong>17</strong><p>{L("pendientes pixel art: del sprite al archivo multicolor con un script, cada placa laminada y revisada.", "pixel-art earrings: from sprite to multicolour file with one script, every plate sliced and reviewed.")}</p></li>
+      <li data-reveal style="--i:2"><span class="ev-k">{L("Corregir", "Fixing")}</span><strong>117 → 10,5</strong><p>{L("MPa entre capas, calculados, en el dispensador de vasos: la v1 se rompió y la v2 se rediseñó con números.", "MPa between layers, calculated, in the cup dispenser: v1 broke and v2 was redesigned with numbers.")}</p></li>
+      <li data-reveal style="--i:3"><span class="ev-k">Web</span><strong>3</strong><p>{L("webs publicadas: una tienda de impresión 3D, una peluquería y la de un cuartelillo de fiestas.", "live websites: a 3D-printing shop, a hair salon and a festival house.")}</p></li>
+    </ul>
+
+    <div class="band-cta" data-reveal>
+      <a class="btn btn--gold" href="ia.html">{L("Ver cómo trabajo con IA", "See how I work with AI")}{icon("arrow", "arrow")}</a>
+      <a class="band-cert" href="#formacion">{icon("check")}<span>AI Engineer for Developers Associate · DataCamp 2026</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section class="section" id="sobre-mi" aria-labelledby="about-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">02</span>
+      <span class="num">03</span>
       <h2 id="about-title">{L("Sobre mí", "About")}</h2>
     </div>
     <div class="about-grid">
@@ -534,17 +720,31 @@ def index():
           <div><dt>Game dev</dt><dd>OpenGL, raylib, Game Boy ASM, Unreal Engine 5, Unity</dd></div>
           <div><dt>Web</dt><dd>React, Node.js, Express, MongoDB, Angular, Ionic, WordPress</dd></div>
           <div><dt>{L("Datos", "Data")}</dt><dd>MySQL, MongoDB, Oracle DB</dd></div>
+          <div><dt>{L("IA", "AI")}</dt><dd>Claude Code, {L("asistentes con acceso a herramientas, scripts de generación y verificación", "tool-using assistants, generation and verification scripts")}</dd></div>
           <div><dt>{L("Entorno", "Tooling")}</dt><dd>Git, GitHub, Docker, CI/CD, VS Code, Visual Studio, Android Studio</dd></div>
-          <div><dt>{L("3D y vídeo", "3D & video")}</dt><dd>Blender, OpenSCAD, {L("impresión FDM (Bambu Lab A1)", "FDM printing (Bambu Lab A1)")}, DaVinci Resolve</dd></div>
+          <div><dt>{L("3D y vídeo", "3D & video")}</dt><dd>Blender, Autodesk Fusion, OpenSCAD, {L("impresión FDM (Bambu Lab A1)", "FDM printing (Bambu Lab A1)")}, DaVinci Resolve</dd></div>
           <div><dt>{L("Idiomas", "Languages")}</dt><dd>{L("Español nativo · Inglés avanzado (B2, curso C1)", "Spanish (native) · English (advanced, B2 + C1 course)")}</dd></div>
         </dl>
-        <ol class="timeline" aria-label="Formación" data-es-aria-label="Formación" data-en-aria-label="Education">
-          <li><span class="when">2026</span><div><b>{L("Grado en Ingeniería Multimedia", "BSc Multimedia Engineering")}</b>{L("Universidad de Alicante · Escuela Politécnica Superior", "University of Alicante · Polytechnic School")}</div></li>
-          <li><span class="when">2025–26</span><div><b>{L("Prácticas y TFG en la EPS", "Internship & thesis at the EPS")}</b>{L("Superresolución con IA en GPU híbrida · 10, Matrícula de Honor", "AI super-resolution on hybrid GPUs · 10/10 with honours")}</div></li>
-          <li><span class="when">2020</span><div><b>{L("B2 de inglés", "English B2")}</b>{L("EOI Elda · curso de C1 completado", "EOI Elda · C1 course completed")}</div></li>
-          <li><span class="when">2018–20</span><div><b>{L("Bachillerato Tecnológico", "High school, technology track")}</b><span>Colegio Sagrada Familia, Elda</span></div></li>
-        </ol>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section" id="formacion" aria-labelledby="edu-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <span class="num">04</span>
+      <h2 id="edu-title">{L("Formación y cursos", "Education & courses")}</h2>
+      <p>{L("Títulos y certificaciones, con enlace para comprobarlos cuando lo hay.", "Degrees and certifications, with a link to check them where there is one.")}</p>
+    </div>
+    <div class="edu-grid">
+      <div class="cert-stack">
+{cert_feat}
+      </div>
+      <ol class="timeline" aria-label="Formación" data-es-aria-label="Formación" data-en-aria-label="Education">
+{cert_rows}
+      </ol>
     </div>
   </div>
 </section>
@@ -553,7 +753,7 @@ def index():
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">03</span>
+      <span class="num">05</span>
       <h2 id="faq-title">{L("Lo que me preguntan los entrevistadores en la primera llamada", "What interviewers ask me on the first call")}</h2>
       <p>{L("(Por favor, llamadme.)", "(Please call me.)")}</p>
     </div>
@@ -564,10 +764,10 @@ def index():
 </section>
 
 <!-- CONTACT -->
-<section class="section" id="contacto" aria-labelledby="contact-title" data-cta-hide>
+<section class="section section--contact" id="contacto" aria-labelledby="contact-title" data-cta-hide>
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">04</span>
+      <span class="num">06</span>
       <h2 id="contact-title">{L("Hablemos", "Let's talk")}</h2>
       <p>{L("Cuéntame qué buscas: un puesto, un proyecto o una duda sobre algo de aquí.", "Tell me what you're after: a role, a project, or a question about something here.")}</p>
     </div>
@@ -602,6 +802,139 @@ def index():
 """
     out += footer()
     write("index.html", out)
+
+
+# =====================================================================
+# IA: cómo trabajo con IA
+# =====================================================================
+def ia():
+    def shot(name, w, h, alt_es, alt_en, cap_es, cap_en, cls=""):
+        return fig(f"assets/img/work/{name}-800.webp", w, h, alt_es, alt_en, cap_es, cap_en, zoom=f"assets/img/work/{name}-1600.webp", cls=cls)
+
+    def visit(url, es="Ver la web", en="Visit the site"):
+        return f'<p><a class="btn" href="{url}" target="_blank" rel="noopener">{L(es, en)}{icon("ext", "arrow")}</a></p>'
+
+    body = f"""
+<section id="metodo" data-reveal>
+  <h2>{L("El método", "The method")}</h2>
+  {L("Trabajo con un asistente de IA que tiene acceso a mis herramientas: Claude Code conectado a Autodesk Fusion, al laminador de la impresora y a los archivos del proyecto. Así puede hacer mucho trabajo en poco tiempo. También mucho trabajo mal hecho, si nadie lo dirige ni lo comprueba.", "I work with an AI assistant that has access to my tools: Claude Code connected to Autodesk Fusion, to the printer's slicer and to the project files. That way it can do a lot of work in little time. Also a lot of bad work, if nobody directs it or checks it.", "p")}
+  <ol class="pipeline">
+    <li><b>{L("Dirijo", "I direct")}</b>{L("Defino el problema, tomo las medidas y dejo escrito qué significa «terminado» antes de pedir nada.", "I define the problem, take the measurements and write down what “done” means before asking for anything.")}</li>
+    <li><b>{L("La IA ejecuta", "AI executes")}</b>{L("Modela en Fusion, escribe los scripts, genera los archivos de impresión o el código de la web.", "It models in Fusion, writes the scripts, generates the print files or the website's code.")}</li>
+    <li><b>{L("Verifico", "I verify")}</b>{L("Compruebo con números: interferencias, mallas cerradas, laminado. Después imprimo una prueba o reviso la web en el móvil.", "I check with numbers: interferences, watertight meshes, slicing. Then I print a test or review the site on a phone.")}</li>
+    <li><b>{L("Corrijo", "I fix")}</b>{L("Si algo falla, se busca la causa, se cambia el diseño y se vuelve a comprobar. Lo descartado se guarda aparte.", "If something fails, we find the cause, change the design and check again. What gets discarded is kept aside.")}</li>
+  </ol>
+  {L("Lo que sigue son ejemplos reales de este año, con lo que salió bien y con lo que no.", "What follows are real examples from this year, with what went well and what didn't.", "p")}
+</section>
+
+<section id="modelar" data-reveal>
+  <h2>{L("Modelar: piezas paramétricas", "Modelling: parametric parts")}</h2>
+  {L("El ejemplo más completo es un llavero NFC modular con cajones intercambiables, una estación de sobremesa y un clip para mochila. El modelo vive en Fusion con 56 parámetros con nombre, y todas las alturas son múltiplos de la altura de capa (0,2 mm), para que lo que se diseña sea lo que se imprime.", "The most complete example is a modular NFC keyring with swappable drawers, a desk station and a backpack clip. The model lives in Fusion with 56 named parameters, and every height is a multiple of the layer height (0.2 mm), so that what is designed is what gets printed.", "p")}
+  {shot("ia-nfc-v3", 800, 500, "Vista en Fusion del llavero NFC modular: estación de sobremesa, llavero con frontal naranja, cajón intercambiable y clip de mochila", "Fusion view of the modular NFC keyring: desk station, keyring with an orange front, swappable drawer and backpack clip", "Estación, llavero, cajón y clip: cuatro piezas que comparten los mismos parámetros.", "Station, keyring, drawer and clip: four parts sharing the same parameters.")}
+  {L("Antes de imprimir nada, el modelo pasa una revisión:", "Before anything is printed, the model goes through a review:", "p")}
+  <ul>
+    <li>{L("<strong>Interferencias:</strong> cero, también con los cajones y el llavero colocados en la estación.", "<strong>Interferences:</strong> zero, including with the drawers and the keyring placed in the station.")}</li>
+    <li>{L("<strong>Imanes:</strong> alineados entre piezas y con la precarga prevista.", "<strong>Magnets:</strong> aligned between parts, with the intended preload.")}</li>
+    <li>{L("<strong>Voladizos:</strong> ninguno por encima de 45°.", "<strong>Overhangs:</strong> none above 45°.")}</li>
+    <li>{L("<strong>Robustez paramétrica:</strong> diez pruebas que cambian medidas y miran si el modelo se rompe. Una encontró un fallo real: con una pegatina NFC de 30 mm, la ranura atravesaba la base. Se corrigió antes de gastar filamento.", "<strong>Parametric robustness:</strong> ten tests that change dimensions and watch whether the model breaks. One found a real bug: with a 30 mm NFC sticker, the slot cut through the base. It was fixed before any filament was spent.")}</li>
+  </ul>
+</section>
+
+<section id="imprimir" data-reveal>
+  <h2>{L("Imprimir: del modelo a la placa", "Printing: from model to plate")}</h2>
+  {L("Imprimo con una Bambu Lab A1 con AMS Lite, que cambia entre cuatro filamentos. Los archivos de impresión los genera un script propio que asigna cada pieza a su color. Después, cada placa se lamina por consola y se revisa el resultado: gramos de cada color, tiempo, cambios de filamento y número de pausas.", "I print on a Bambu Lab A1 with an AMS Lite, which switches between four filaments. The print files are generated by a script of my own that assigns each part to its colour. Then every plate is sliced from the command line and the result is reviewed: grams per colour, time, filament changes and number of pauses.", "p")}
+  {shot("ia-placa", 800, 600, "Placa de impresión con siete pares de pendientes pixel art colocados y numerados", "Print plate with seven pairs of pixel-art earrings laid out and numbered", "Una placa completa: siete pares, cuatro colores y ninguna pausa.", "A full plate: seven pairs, four colours and no pauses.")}
+  {L("Esa revisión existe porque la primera vez salió mal: los archivos usaban un perfil de impresora que, en lugar de cambiar de color con el AMS, paraba la impresión para cambiar el filamento a mano. Desde entonces, «cero pausas» es una comprobación más antes de dar un archivo por bueno.", "That review exists because the first time it went wrong: the files used a printer profile which, instead of switching colour through the AMS, stopped the print for a manual filament change. Since then, “zero pauses” is one more check before a file counts as good.", "p")}
+</section>
+
+<section id="fallos" data-reveal>
+  <h2>{L("Cuando falla (porque falla)", "When it fails (because it does)")}</h2>
+  <h3>{L("El frontal que se partió", "The front plate that snapped")}</h3>
+  {L("El primer frontal del llavero se partió al sacarlo de la cama. La causa: la cola de milano que lo sujeta acababa en una arista de 0,02 mm, impresa en voladizo. Los perímetros de fuera apoyaban a medias y se pelaban como una cinta.", "The keyring's first front plate snapped as it came off the bed. The cause: the dovetail that holds it ended in a 0.02 mm edge, printed as an overhang. The outer perimeters were half supported and peeled off like a ribbon.", "p")}
+  {L("La corrección fue de diseño, no de ajustes de impresión: un talón vertical de 0,4 mm bajo la cola y una placa de 1,6 mm en lugar de 1,2. La parte más fina pasa a medir 0,42 mm y la placa es unas 2,4 veces más rígida.", "The fix was in the design, not in print settings: a 0.4 mm vertical heel under the dovetail and a 1.6 mm plate instead of 1.2. The thinnest part now measures 0.42 mm and the plate is about 2.4 times stiffer.", "p")}
+  <h3>{L("El dispensador de vasos, v1 y v2", "The cup dispenser, v1 and v2")}</h3>
+  {L("Un dispensador de vasos de cartón para café, de encimera, impreso entero en PLA: bajas una palanca con el pulgar y cae un vaso. La primera versión impresa no funcionó. El vaso no pasaba por el calibre (0,25 mm de holgura por lado) y, al forzarlo, se rompieron tres piezas entre capas.", "A countertop dispenser for paper coffee cups, printed entirely in PLA: push a lever down with your thumb and one cup drops. The first printed version didn't work. The cup wouldn't pass through the gauge (0.25 mm of clearance per side) and, when forced, three parts broke between layers.", "p")}
+  <div class="duo">
+  {shot("ia-dispensador-v1", 800, 800, "Render de la primera versión del dispensador de vasos", "Render of the first version of the cup dispenser", "v1: se rompió al forzar el vaso.", "v1: broke when the cup was forced.")}
+  {shot("ia-dispensador-v2", 800, 800, "Render de la segunda versión del dispensador de vasos, con palanca de pulgar naranja", "Render of the second version of the cup dispenser, with an orange thumb lever", "v2: más holgura y piezas redimensionadas.", "v2: more clearance and resized parts.")}
+  </div>
+  {L("La segunda versión lleva 1 mm de holgura por lado con costillas de centrado, y las piezas que se rompieron se redimensionaron con un cálculo de esfuerzos: con 100 N en la palanca, la tensión entre capas baja de 117 a 10,5 MPa. El anillo de prueba ya encaja con el vaso; el mecanismo completo está pendiente de probar.", "The second version has 1 mm of clearance per side with centring ribs, and the parts that broke were resized using a stress calculation: with 100 N on the lever, the stress between layers drops from 117 to 10.5 MPa. The test ring already fits the cup; the full mechanism is still to be tested.", "p")}
+</section>
+
+<section id="series" data-reveal>
+  <h2>{L("Series: pixel art generado por script", "Series: script-generated pixel art")}</h2>
+  {L("Para 3DOCNA diseñé una colección de pendientes pixel art de Halloween. Cada diseño es un sprite escrito en un archivo de texto. Un script valida el dibujo (que las piezas queden unidas, que el pendiente cuelgue recto) y genera los sólidos, uno por color.", "For 3DOCNA I designed a collection of pixel-art Halloween earrings. Each design is a sprite written in a text file. A script validates the drawing (that the parts stay connected, that the earring hangs straight) and generates the solids, one per colour.", "p")}
+  <ul class="numbers">
+    <li><b>17</b>{L("diseños en tres juegos, cada par con su simétrico.", "designs in three sets, each pair with its mirror image.")}</li>
+    <li><b>1,2&nbsp;mm</b>{L("por píxel: tres líneas de boquilla, lo mínimo que sale nítido.", "per pixel: three nozzle lines, the minimum that prints sharp.")}</li>
+    <li><b>101</b>{L("cuerpos regenerados sin Fusion e idénticos a los modelados en Fusion.", "bodies regenerated without Fusion, identical to the ones modelled in Fusion.")}</li>
+    <li><b>0</b>{L("pausas en el laminado de cada placa, con los cuatro colores.", "pauses in the slicing of each plate, with all four colours.")}</li>
+  </ul>
+  {L("El tercer dato es una comprobación: cuando el conector de Fusion no estaba disponible, los modelos se generaron directamente desde los sprites. Para fiarme de ese camino, regeneré con él los 11 diseños que ya existían en Fusion y comparé los resultados cuerpo a cuerpo.", "The third figure is a check: when the Fusion connector wasn't available, the models were generated straight from the sprites. To trust that path, I used it to regenerate the 11 designs that already existed in Fusion and compared the results body by body.", "p")}
+</section>
+
+<section id="webs" data-reveal>
+  <h2>{L("Webs: tres casos publicados", "Websites: three live cases")}</h2>
+  {L("Las tres están hechas igual. Yo llevo el encargo: qué necesita el negocio, qué contenido va y qué tiene que poder hacer alguien desde el móvil. El código lo escribe en su mayor parte el asistente, y yo reviso cada versión en pantalla antes de publicarla.", "All three were made the same way. I own the brief: what the business needs, what content goes in and what someone has to be able to do from their phone. Most of the code is written by the assistant, and I review each version on screen before publishing it.", "p")}
+
+  <h3>3DOCNA</h3>
+  {L("La web de mi negocio de impresión 3D con Natalia. Tiene catálogo, una cesta para solicitar pedidos sin pagar por adelantado y ajustes de accesibilidad: tema, tamaño del texto y animaciones.", "The website of my 3D-printing business with Natalia. It has a catalogue, a basket to request orders without paying up front, and accessibility settings: theme, text size and animations.", "p")}
+  {shot("web-3docna", 800, 500, "Portada de la web de 3DOCNA: «Impreso capa a capa en Elda», con la mascota del negocio", "3DOCNA website home: “Printed layer by layer in Elda”, with the shop's mascot", "3docna.netlify.app", "3docna.netlify.app")}
+  {visit(WEB_3DOCNA)}
+
+  <h3>Peluquería Octavio</h3>
+  {L("La web de una peluquería de Elda. Servicios, galería de trabajos que se amplían al tocarlos, carta de color y cita por WhatsApp. Indica si el salón está abierto en ese momento y tiene modo claro y oscuro.", "The website of a hair salon in Elda. Services, a gallery of their work that enlarges on tap, a colour chart and booking over WhatsApp. It shows whether the salon is open right now and has light and dark modes.", "p")}
+  {shot("web-peluqueria", 800, 500, "Portada de la web de Peluquería Octavio: el logo en un círculo de pincel, rodeado de fotos de trabajos", "Peluquería Octavio website home: the logo inside a brush-stroke circle, surrounded by photos of their work", "peluqueriaoctavio.netlify.app", "peluqueriaoctavio.netlify.app")}
+  {L("Para el mostrador del salón diseñé además un stand con fichas NFC: acercas el móvil y abre el wifi, la web o WhatsApp. Está modelado y listo para imprimir.", "For the salon's counter I also designed a stand with NFC tiles: hold your phone close and it opens the wifi, the website or WhatsApp. It is modelled and ready to print.", "p")}
+  {shot("ia-stand-nfc", 800, 500, "Render del stand NFC de la peluquería: logo y tres fichas con iconos de wifi, web y WhatsApp", "Render of the salon's NFC stand: logo and three tiles with wifi, web and WhatsApp icons", "Stand NFC de mostrador: wifi, web y WhatsApp.", "Counter NFC stand: wifi, web and WhatsApp.")}
+  {visit(WEB_PELU)}
+
+  <h3>Ziros · La Alkazaba</h3>
+  {L("La web del cuartelillo Ziros para las fiestas de Moros y Cristianos de Elda 2026: menús de cada día, programa, comparsas, mapa y un apartado de logros y estadísticas.", "The website of the Ziros festival house for the Moors and Christians festival in Elda, 2026: daily menus, programme, troupes, map and a section with achievements and stats.", "p")}
+  {shot("web-ziros", 800, 500, "Pantalla de bienvenida de la web de Ziros, La Alkazaba: Moros y Cristianos, Elda 2026", "Welcome screen of the Ziros (La Alkazaba) website: Moors and Christians festival, Elda 2026", "zirosweb.netlify.app", "zirosweb.netlify.app")}
+  {visit(WEB_ZIROS)}
+</section>
+
+<section id="certificacion" data-reveal>
+  <h2>{L("Certificación", "Certification")}</h2>
+  {L("Usar la IA como herramienta es una parte. La otra es saber integrarla en software, y eso es lo que acredita esta certificación.", "Using AI as a tool is one part. The other is knowing how to build it into software, and that is what this certification covers.", "p")}
+  <div class="callout"><b>AI Engineer for Developers Associate · DataCamp</b>{L("Expedida en noviembre de 2026 · válida hasta noviembre de 2028", "Issued November 2026 · valid until November 2028")} · <span>{L("ID de credencial", "Credential ID")}: <code>AIEDA0019761862659</code></span></div>
+  <p><a class="btn btn--ink" href="{DATACAMP}" target="_blank" rel="noopener">{L("Verificar credencial", "Verify credential")}{icon("ext", "arrow")}</a></p>
+</section>
+
+<section id="limites" data-reveal>
+  <h2>{L("Lo que no delego", "What I don't delegate")}</h2>
+  <ul>
+    <li>{L("<strong>Las medidas.</strong> Se toman con calibre; no se suponen.", "<strong>The measurements.</strong> They are taken with callipers; never assumed.")}</li>
+    <li>{L("<strong>Decidir qué está terminado.</strong> Un modelo sin errores no es una pieza que funciona.", "<strong>Deciding what is finished.</strong> A model with no errors is not a part that works.")}</li>
+    <li>{L("<strong>Qué se publica.</strong> Dejé fuera de la tienda unos pendientes de un personaje con derechos de autor, aunque ya estaban diseñados.", "<strong>What gets published.</strong> I kept a pair of earrings of a copyrighted character out of the shop, even though they were already designed.")}</li>
+    <li>{L("<strong>La última revisión.</strong> Antes de imprimir o de publicar una web, lo miro yo.", "<strong>The last review.</strong> Before printing or publishing a website, I look at it myself.")}</li>
+  </ul>
+</section>
+"""
+    cover = f"""<figure class="case-cover-fig"><div class="case-cover skel">{pic("ia-pendientes", "Siete pendientes pixel art de Halloween con sus medidas: calavera, murciélago, fantasma, ojo sangrante, corazón atravesado, boca de vampiro y cuchillo", "Seven pixel-art Halloween earrings with their sizes: skull, bat, ghost, bleeding eye, dagger heart, vampire mouth and cleaver", 800, 600, "(max-width: 760px) 100vw, 1120px", eager=True)}</div><figcaption>{L("Uno de los tres juegos de pendientes: cada diseño sale de un sprite y un script.", "One of the three earring sets: each design comes from a sprite and a script.")}</figcaption></figure>"""
+    case_page(
+        file="ia.html",
+        title="IA aplicada",
+        title_en="Applied AI",
+        h1=L("Yo dirijo, la IA ejecuta y yo verifico", "I direct, AI executes and I verify"),
+        lede=L("Cómo uso la IA para modelar piezas, imprimirlas en 3D y publicar webs, con ejemplos reales: lo que salió bien, lo que se rompió y cómo se corrigió.", "How I use AI to model parts, 3D-print them and publish websites, with real examples: what went well, what broke and how it was fixed."),
+        eyebrow=L("Cómo trabajo · IA aplicada", "How I work · Applied AI"),
+        facts=[("Método", "Method", L("Dirijo · ejecuta · verifico", "Direct · execute · verify")),
+               ("Herramientas", "Tools", "Claude Code · Autodesk Fusion · Python · Bambu Studio"),
+               ("Impresora", "Printer", "Bambu Lab A1 + AMS Lite"),
+               ("Certificación", "Certification", f'<a class="link" href="{DATACAMP}" target="_blank" rel="noopener">AI Engineer for Developers · DataCamp</a>')],
+        cover=cover,
+        toc=[("metodo", "El método", "The method"), ("modelar", "Modelar", "Modelling"), ("imprimir", "Imprimir", "Printing"), ("fallos", "Cuando falla", "When it fails"), ("series", "Series", "Series"), ("webs", "Webs", "Websites"), ("certificacion", "Certificación", "Certification"), ("limites", "Lo que no delego", "What I don't delegate")],
+        body=body,
+        prev=("tfg-superresolucion.html", L("TFG: superresolución con IA", "Thesis: AI super-resolution")),
+        nxt=("castle-of-shadows.html", "Castle of Shadows"),
+        desc_es="Cómo usa Octavio Gregorio la IA para modelar en Fusion, imprimir en 3D y publicar webs: método, ejemplos reales, fallos corregidos y certificación AI Engineer de DataCamp.",
+        desc_en="How Octavio Gregorio uses AI to model in Fusion, 3D-print and publish websites: method, real examples, fixed failures and DataCamp's AI Engineer certification.",
+        extra_ld={"image": BASE + "assets/img/work/ia-pendientes-1600.webp", "keywords": "IA aplicada, Claude Code, Autodesk Fusion, impresión 3D, Bambu Lab A1, pixel art, desarrollo web"},
+        lightbox_on=True,
+        crumb_parent=("IA", "AI", "index.html#ia"),
+    )
 
 
 # =====================================================================
@@ -1257,7 +1590,7 @@ def notfound():
 
 
 if __name__ == "__main__":
-    index(); tfg(); castle(); tower(); interiorismo(); animation(); scripting(); archive(); privacidad(); notfound()
+    index(); ia(); tfg(); castle(); tower(); interiorismo(); animation(); scripting(); archive(); privacidad(); notfound()
     if ZH_MISSING:
         miss = os.path.join(os.path.dirname(ZH_PATH), "zh_missing.json")
         json.dump(ZH_MISSING, open(miss, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

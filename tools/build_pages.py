@@ -384,8 +384,8 @@ FAQ = [
      "En la carrera, sí, y de forma continuada: en Castle of Shadows (Zero Studios) y en Tower Hero (PocketBoy) coordiné al equipo durante todo el curso: reparto de tareas, prioridades y seguimiento de entregas. En casi todos los proyectos en grupo acabé haciendo ese papel. Aún no lo he hecho en una empresa, y es justo lo que busco.",
      "At university, yes, consistently: on Castle of Shadows (Zero Studios) and Tower Hero (PocketBoy) I coordinated the team for the whole year — task split, priorities and delivery tracking. I ended up in that role in almost every group project. I haven't done it inside a company yet, and that's exactly what I'm looking for."),
     ("¿Cómo usas la IA en tu trabajo?", "How do you use AI in your work?",
-     'Como una herramienta más, con método: yo defino el problema y qué significa «terminado», la IA ejecuta (modela en Fusion, escribe scripts, monta webs) y yo verifico con medidas y pruebas antes de dar nada por bueno. Además tengo la certificación AI Engineer for Developers Associate de DataCamp. <a class="link" href="ia.html">Aquí están los ejemplos</a>.',
-     'As one more tool, with a method: I define the problem and what "done" means, the AI executes (models in Fusion, writes scripts, builds websites) and I verify with measurements and tests before calling anything finished. I also hold DataCamp\'s AI Engineer for Developers Associate certification. <a class="link" href="ia.html">The examples are here</a>.'),
+     'Como a un compañero muy rápido al que hay que explicarle bien las cosas. Yo decido qué hay que hacer y cuándo está terminado; la IA modela, escribe scripts o monta la web, y yo lo reviso todo con medidas y pruebas antes de fiarme. También tengo la certificación AI Engineer for Developers Associate de DataCamp, por si alguien pide papeles. <a class="link" href="ia.html">Aquí hay ejemplos</a>.',
+     'Like a very fast teammate who needs things explained properly. I decide what has to be done and when it is finished; the AI models, writes scripts or builds the website, and I review all of it with measurements and tests before I trust it. I also hold DataCamp\'s AI Engineer for Developers Associate certification, in case anyone asks for paperwork. <a class="link" href="ia.html">Examples here</a>.'),
     ("¿De qué va tu TFG?", "What was your thesis about?",
      'Casi todos los ordenadores modernos tienen una GPU dedicada y otra integrada que no se usa. Construí un sistema que le pasa cada frame a la integrada para reescalarlo con IA en tiempo real, sin tocar el juego. Obtuve una nota de 10 con mención a Matrícula de Honor. <a class="link" href="tfg-superresolucion.html">Aquí lo cuento entero</a>.',
      'Almost every modern computer has a dedicated GPU plus an integrated one that sits idle. I built a system that hands every frame to the integrated GPU to upscale it with AI in real time, without touching the game. It got a 10/10 with honours. <a class="link" href="tfg-superresolucion.html">Full write-up here</a>.'),
@@ -516,20 +516,20 @@ def index():
                  alt_es="Portada de la web de 3DOCNA: «Impreso capa a capa en Elda», con la mascota del negocio",
                  alt_en="3DOCNA website home: “Printed layer by layer in Elda”, with the shop's mascot",
                  kick=f'<span>2026</span><span>{L("Negocio propio", "Own business")}</span><span>{L("Web y producción", "Web & production")}</span>',
-                 desc=L("Mi pequeño negocio de impresión 3D en Elda, con Natalia: catálogo propio, pedidos personalizados y entrega en mano. Diseño, producción, clientes y la web.",
-                        "My small 3D-printing business in Elda, with Natalia: our own catalogue, custom orders and hand delivery. Design, production, customers and the website.")),
+                 desc=L("Natalia y yo imprimimos en 3D en Elda: adornos, pendientes, llaveros y encargos a medida. Yo me ocupo del diseño, de la impresora, de los clientes y de la web.",
+                        "Natalia and I do 3D printing in Elda: ornaments, earrings, keyrings and custom orders. I look after the design, the printer, the customers and the website.")),
         web_card(i=1, name="Peluquería Octavio", host="peluqueriaoctavio.netlify.app", url=WEB_PELU, shot="web-peluqueria",
                  alt_es="Portada de la web de Peluquería Octavio: el logo en un círculo de pincel, rodeado de fotos de trabajos",
                  alt_en="Peluquería Octavio website home: the logo inside a brush-stroke circle, surrounded by photos of their work",
                  kick=f'<span>2026</span><span>{L("Negocio local", "Local business")}</span><span>Web</span>',
-                 desc=L("La web de una peluquería de Elda: servicios, galería de trabajos, carta de color y cita por WhatsApp.",
-                        "The website of a hair salon in Elda: services, a gallery of their work, a colour chart and booking over WhatsApp.")),
+                 desc=L("Una peluquería de Elda que necesitaba algo sencillo: que veas sus trabajos, elijas un tono y pidas cita por WhatsApp sin dar vueltas.",
+                        "A hair salon in Elda that needed something simple: see their work, pick a shade and book over WhatsApp without going round in circles.")),
         web_card(i=2, name="Ziros · La Alkazaba", host="zirosweb.netlify.app", url=WEB_ZIROS, shot="web-ziros",
                  alt_es="Pantalla de bienvenida de la web de Ziros, La Alkazaba: Moros y Cristianos, Elda 2026",
                  alt_en="Welcome screen of the Ziros (La Alkazaba) website: Moors and Christians festival, Elda 2026",
                  kick=f'<span>2026</span><span>{L("Fiestas de Elda", "Elda festival")}</span><span>Web app</span>',
-                 desc=L("La web del cuartelillo Ziros para Moros y Cristianos 2026: menús de cada día, programa, comparsas y mapa.",
-                        "The website of the Ziros festival house for Moors and Christians 2026: daily menus, programme, troupes and map.")),
+                 desc=L("En fiestas nadie quiere buscar un PDF. Hice una web para el cuartelillo Ziros con el menú de cada día, el programa, las comparsas y el mapa.",
+                        "Nobody wants to hunt for a PDF during the festival. I built a website for the Ziros festival house with each day's menu, the programme, the troupes and the map.")),
     ])
 
     out += f"""<main id="main" tabindex="-1">
@@ -556,7 +556,7 @@ def index():
     </figure>
     <div class="hero-copy">
       <p class="lede" data-enter style="--i:2">{L("Ingeniero multimedia. Programo, coordino equipos, organizo el trabajo y <em>me preocupo por el producto</em>.", "Multimedia engineer. I code, lead teams, organise the work and <em>care about the product</em>.")}</p>
-      <p class="hero-sub" data-enter style="--i:3">{L("Y uso la IA como una herramienta más: yo dirijo, ella ejecuta y yo verifico.", "And I use AI as one more tool: I direct, it executes and I verify.")}</p>
+      <p class="hero-sub" data-enter style="--i:3">{L("También trabajo con IA, como con un compañero nuevo: le explico bien qué quiero y luego reviso todo lo que me entrega.", "I also work with AI, the way you would with a new teammate: I explain clearly what I want and then review everything it hands me.")}</p>
       <div class="hero-actions" data-enter style="--i:4" data-cta-trigger>
         <a class="btn btn--primary" href="#contacto">{L("Escríbeme", "Get in touch")}{icon("arrow", "arrow")}<small class="tiny">{L("porfa :)", "please :)")}</small></a>
         <a class="btn" href="cv_octavio_gregorio.pdf" download>{icon("download", "arrow-down")}{L("Descargar CV", "Download CV")}</a>
@@ -570,7 +570,7 @@ def index():
     <li data-enter style="--i:5"><strong>10 · MH</strong><span>{L("Nota del TFG, con mención a Matrícula de Honor", "Thesis grade, with a distinction (Matrícula de Honor)")}</span></li>
     <li data-enter style="--i:6"><strong>GBRetroDev'25</strong><span>{L("Participante oficial con un juego de Game Boy en Z80", "Official entry with a Game Boy game in Z80")}</span></li>
     <li data-enter style="--i:7"><strong>{L("Motor propio", "Own engine")}</strong><span>{L("Castle of Shadows: C++ y OpenGL, coordinando al equipo", "Castle of Shadows: C++ and OpenGL, leading the team")}</span></li>
-    <li data-enter style="--i:8"><strong>AI Engineer</strong><span>{L("Certificación de DataCamp para desarrolladores, 2026", "DataCamp certification for developers, 2026")}</span></li>
+    <li data-enter style="--i:8"><strong>AI Engineer</strong><span>{L("Certificación de DataCamp, recién sacada (nov. 2026)", "DataCamp certification, fresh out of the oven (Nov 2026)")}</span></li>
     <li data-enter style="--i:9"><strong>2026</strong><span>{L("Graduado en Ingeniería Multimedia (UA)", "BSc Multimedia Engineering (Univ. of Alicante)")}</span></li>
   </ul>
   </div>
@@ -584,7 +584,7 @@ def index():
     <div class="section-head" data-reveal>
       <span class="num">01</span>
       <h2 id="work-title">{L("Proyectos elegidos", "Selected work")}</h2>
-      <p>{L("Por un lado, ingeniería y videojuegos. Por otro, lo que fabrico y las webs que levanto con IA.", "On one side, engineering and games. On the other, the things I make and the websites I build with AI.")}</p>
+      <p>{L("Lo que estudié y lo que hago por mi cuenta: videojuegos e ingeniería, y las piezas y webs que saco adelante con ayuda de la IA.", "What I studied and what I do on my own: games and engineering, plus the parts and websites I get done with the help of AI.")}</p>
     </div>
 
     <h3 class="group-head" data-reveal><span class="px" aria-hidden="true"></span>{L("Ingeniería y juegos", "Engineering & games")}</h3>
@@ -622,13 +622,13 @@ def index():
 
     <h3 class="group-head group-head--ai" data-reveal><span class="px" aria-hidden="true"></span>{L("Fabricación y web con IA", "Making & web, with AI")}<span class="tag-ai">{L("Yo dirijo · la IA ejecuta · yo verifico", "I direct · AI executes · I verify")}</span></h3>
 
-    <a class="case-card case-card--wide case-card--flip" href="ia.html" data-reveal>
-      <div class="case-media skel">{pic("ia-pendientes", "Siete pendientes pixel art de Halloween con sus medidas: calavera, murciélago, fantasma, ojo sangrante, corazón atravesado, boca de vampiro y cuchillo", "Seven pixel-art Halloween earrings with their sizes: skull, bat, ghost, bleeding eye, dagger heart, vampire mouth and cleaver", 800, 600, "(max-width: 760px) 100vw, 620px")}</div>
+    <a class="case-card case-card--wide case-card--flip" href="ia.html#llavero" data-reveal>
+      <div class="case-media skel">{pic("ia-nfc-llavero", "El llavero NFC modular con su frontal naranja y, al lado, un cajón intercambiable", "The modular NFC keyring with its orange front and, next to it, a swappable drawer", 800, 500, "(max-width: 760px) 100vw, 620px")}</div>
       <div class="case-body">
-        <p class="case-kicker"><span>2026</span><span>3DOCNA</span><span>{L("Diseño y fabricación", "Design & manufacturing")}</span></p>
-        <h3 class="case-title">{L("De la idea a la pieza impresa, con IA", "From idea to printed part, with AI")}</h3>
-        <p class="case-desc">{L("Piezas paramétricas en Fusion, series pixel art generadas por script y cada placa laminada y comprobada antes de imprimir. También lo que salió mal y cómo se corrigió.", "Parametric parts in Fusion, pixel-art series generated by script, and every plate sliced and checked before printing. Also what went wrong and how it was fixed.")}</p>
-        <span class="case-more">{L("Ver cómo trabajo con IA", "See how I work with AI")}{icon("arrow", "arrow")}</span>
+        <p class="case-kicker"><span>2026</span><span>{L("Proyecto propio", "Personal project")}</span><span>{L("Diseño e impresión 3D", "Design & 3D printing")}</span></p>
+        <h3 class="case-title">{L("El llavero NFC del que más orgulloso estoy", "The NFC keyring I'm proudest of")}</h3>
+        <p class="case-desc">{L("Un llavero con un cajón imantado: cambias el cajón y el mismo llavero comparte tu contacto o tus redes. Lo diseñé en Fusion con ayuda de IA, se me partió la primera vez que lo imprimí y aquí cuento cómo lo arreglé.", "A keyring with a magnetic drawer: swap the drawer and the same keyring shares your contact details or your socials. I designed it in Fusion with the help of AI, it snapped the first time I printed it, and here I explain how I fixed it.")}</p>
+        <span class="case-more">{L("Ver cómo lo hice", "See how I made it")}{icon("arrow", "arrow")}</span>
       </div>
     </a>
 
@@ -673,20 +673,20 @@ def index():
     <div class="section-head" data-reveal>
       <span class="num">02</span>
       <h2 id="ia-title" class="band-title">{L("Yo dirijo. La IA ejecuta. <em>Yo verifico.</em>", "I direct. AI executes. <em>I verify.</em>")}</h2>
-      <p>{L("No uso la IA para que piense por mí, sino para llegar más lejos en menos tiempo: modelar piezas, preparar impresiones y levantar webs. El criterio, las medidas y la última palabra son míos.", "I don't use AI to think for me, but to get further in less time: modelling parts, preparing prints and building websites. The judgement, the measurements and the final say are mine.")}</p>
+      <p>{L("No le pido a la IA que piense por mí. Le pido que haga rápido lo que yo ya sé cómo quiero: modelar una pieza, preparar una impresión, montar una web. Las medidas, las decisiones y el «esto ya está» son cosa mía.", "I don't ask AI to think for me. I ask it to do quickly what I already know how I want: model a part, prepare a print, put a website together. The measurements, the decisions and the “this is done” are on me.")}</p>
     </div>
 
     <ol class="loop">
-      <li data-reveal style="--i:0"><span class="loop-n">01</span><b>{L("Dirijo", "I direct")}</b><span>{L("Defino el problema, las medidas y qué significa «terminado» antes de pedir nada.", "I define the problem, the measurements and what “done” means before asking for anything.")}</span></li>
-      <li data-reveal style="--i:1"><span class="loop-n">02</span><b>{L("La IA ejecuta", "AI executes")}</b><span>{L("Un asistente con acceso a mis herramientas modela en Fusion, escribe los scripts y prepara los archivos.", "An assistant with access to my tools models in Fusion, writes the scripts and prepares the files.")}</span></li>
-      <li data-reveal style="--i:2"><span class="loop-n">03</span><b>{L("Verifico", "I verify")}</b><span>{L("Compruebo interferencias, mallas y laminado; imprimo una prueba y, si falla, se corrige con datos.", "I check interferences, meshes and slicing; I print a test and, if it fails, it gets fixed with data.")}</span></li>
+      <li data-reveal style="--i:0"><span class="loop-n">01</span><b>{L("Dirijo", "I direct")}</b><span>{L("Antes de pedir nada, mido, dibujo y dejo claro qué tiene que salir. Si no sé explicarlo, es que todavía no lo tengo claro.", "Before asking for anything, I measure, sketch and make clear what has to come out. If I can't explain it, I haven't figured it out yet.")}</span></li>
+      <li data-reveal style="--i:1"><span class="loop-n">02</span><b>{L("La IA ejecuta", "AI executes")}</b><span>{L("Un asistente conectado a mis programas modela en Fusion, escribe los scripts y me deja los archivos listos.", "An assistant connected to my software models in Fusion, writes the scripts and leaves the files ready for me.")}</span></li>
+      <li data-reveal style="--i:2"><span class="loop-n">03</span><b>{L("Verifico", "I verify")}</b><span>{L("No me fío a la primera. Compruebo que las piezas encajan, imprimo una prueba y, si falla, vuelvo atrás con datos.", "I don't trust it first time. I check that the parts fit, print a test and, if it fails, go back with data.")}</span></li>
     </ol>
 
     <ul class="evidence">
-      <li data-reveal style="--i:0"><span class="ev-k">{L("Modelar", "Modelling")}</span><strong>56</strong><p>{L("parámetros con nombre en el llavero NFC modular, y 10 pruebas de robustez antes de imprimir.", "named parameters in the modular NFC keyring, and 10 robustness tests before printing.")}</p></li>
-      <li data-reveal style="--i:1"><span class="ev-k">{L("Imprimir", "Printing")}</span><strong>17</strong><p>{L("pendientes pixel art: del sprite al archivo multicolor con un script, cada placa laminada y revisada.", "pixel-art earrings: from sprite to multicolour file with one script, every plate sliced and reviewed.")}</p></li>
-      <li data-reveal style="--i:2"><span class="ev-k">{L("Corregir", "Fixing")}</span><strong>117 → 10,5</strong><p>{L("MPa entre capas, calculados, en el dispensador de vasos: la v1 se rompió y la v2 se rediseñó con números.", "MPa between layers, calculated, in the cup dispenser: v1 broke and v2 was redesigned with numbers.")}</p></li>
-      <li data-reveal style="--i:3"><span class="ev-k">Web</span><strong>3</strong><p>{L("webs publicadas: una tienda de impresión 3D, una peluquería y la de un cuartelillo de fiestas.", "live websites: a 3D-printing shop, a hair salon and a festival house.")}</p></li>
+      <li data-reveal style="--i:0"><span class="ev-k">{L("Modelar", "Modelling")}</span><strong>56</strong><p>{L("medidas con nombre en mi llavero NFC. Cambio una y el resto se ajusta solo; lo comprobé con diez pruebas antes de imprimir.", "named dimensions in my NFC keyring. I change one and the rest adjusts itself; I checked that with ten tests before printing.")}</p></li>
+      <li data-reveal style="--i:1"><span class="ev-k">{L("Imprimir", "Printing")}</span><strong>17</strong><p>{L("pendientes pixel art. Los dibujo como sprites y un script los convierte en piezas listas para imprimir a cuatro colores.", "pixel-art earrings. I draw them as sprites and a script turns them into parts ready to print in four colours.")}</p></li>
+      <li data-reveal style="--i:2"><span class="ev-k">{L("Corregir", "Fixing")}</span><strong>117 → 10,5</strong><p>{L("MPa. Mi dispensador de vasos se rompió a la primera; la segunda versión la rediseñé haciendo números.", "MPa. My cup dispenser broke first time; I redesigned the second version by doing the maths.")}</p></li>
+      <li data-reveal style="--i:3"><span class="ev-k">Web</span><strong>3</strong><p>{L("webs funcionando: mi tienda de impresión 3D, una peluquería y la de un cuartelillo en fiestas.", "websites up and running: my 3D-printing shop, a hair salon and a festival house.")}</p></li>
     </ul>
 
     <div class="band-cta" data-reveal>
@@ -736,7 +736,7 @@ def index():
     <div class="section-head" data-reveal>
       <span class="num">04</span>
       <h2 id="edu-title">{L("Formación y cursos", "Education & courses")}</h2>
-      <p>{L("Títulos y certificaciones, con enlace para comprobarlos cuando lo hay.", "Degrees and certifications, with a link to check them where there is one.")}</p>
+      <p>{L("Lo que he estudiado y lo que puedo demostrar con un enlace.", "What I've studied, and what I can prove with a link.")}</p>
     </div>
     <div class="edu-grid">
       <div class="cert-stack">
@@ -817,121 +817,126 @@ def ia():
     body = f"""
 <section id="metodo" data-reveal>
   <h2>{L("El método", "The method")}</h2>
-  {L("Trabajo con un asistente de IA que tiene acceso a mis herramientas: Claude Code conectado a Autodesk Fusion, al laminador de la impresora y a los archivos del proyecto. Así puede hacer mucho trabajo en poco tiempo. También mucho trabajo mal hecho, si nadie lo dirige ni lo comprueba.", "I work with an AI assistant that has access to my tools: Claude Code connected to Autodesk Fusion, to the printer's slicer and to the project files. That way it can do a lot of work in little time. Also a lot of bad work, if nobody directs it or checks it.", "p")}
+  {L("Trabajo con un asistente de IA (Claude Code) que tiene acceso a mis herramientas: puede manejar Fusion, el laminador de la impresora y los archivos del proyecto. Eso significa que hace en una tarde lo que a mí me llevaría una semana. También significa que, si le explico mal lo que quiero, me lo hace mal igual de rápido.", "I work with an AI assistant (Claude Code) that has access to my tools: it can drive Fusion, the printer's slicer and the project files. That means it does in an afternoon what would take me a week. It also means that if I explain badly what I want, it gets it wrong just as fast.", "p")}
   <ol class="pipeline">
-    <li><b>{L("Dirijo", "I direct")}</b>{L("Defino el problema, tomo las medidas y dejo escrito qué significa «terminado» antes de pedir nada.", "I define the problem, take the measurements and write down what “done” means before asking for anything.")}</li>
-    <li><b>{L("La IA ejecuta", "AI executes")}</b>{L("Modela en Fusion, escribe los scripts, genera los archivos de impresión o el código de la web.", "It models in Fusion, writes the scripts, generates the print files or the website's code.")}</li>
-    <li><b>{L("Verifico", "I verify")}</b>{L("Compruebo con números: interferencias, mallas cerradas, laminado. Después imprimo una prueba o reviso la web en el móvil.", "I check with numbers: interferences, watertight meshes, slicing. Then I print a test or review the site on a phone.")}</li>
-    <li><b>{L("Corrijo", "I fix")}</b>{L("Si algo falla, se busca la causa, se cambia el diseño y se vuelve a comprobar. Lo descartado se guarda aparte.", "If something fails, we find the cause, change the design and check again. What gets discarded is kept aside.")}</li>
+    <li><b>{L("Dirijo", "I direct")}</b>{L("Mido con el calibre, decido cómo tiene que funcionar y escribo qué significa «terminado».", "I measure with callipers, decide how it has to work and write down what “done” means.")}</li>
+    <li><b>{L("La IA ejecuta", "AI executes")}</b>{L("Modela, programa o genera los archivos. Aquí es donde se gana el tiempo.", "It models, codes or generates the files. This is where the time is saved.")}</li>
+    <li><b>{L("Verifico", "I verify")}</b>{L("Lo compruebo con números y luego con las manos: imprimo una prueba o abro la web en el móvil.", "I check it with numbers and then with my hands: I print a test or open the site on my phone.")}</li>
+    <li><b>{L("Corrijo", "I fix")}</b>{L("Cuando algo falla, busco por qué y cambio el diseño. Lo descartado lo guardo, por si acaso.", "When something fails, I find out why and change the design. I keep what gets discarded, just in case.")}</li>
   </ol>
-  {L("Lo que sigue son ejemplos reales de este año, con lo que salió bien y con lo que no.", "What follows are real examples from this year, with what went well and what didn't.", "p")}
+  {L("Aquí abajo hay ejemplos de este año. Con lo que salió bien y con lo que no, que es de lo que más se aprende.", "Below are examples from this year. With what went well and what didn't, which is where you learn the most.", "p")}
 </section>
 
-<section id="modelar" data-reveal>
-  <h2>{L("Modelar: piezas paramétricas", "Modelling: parametric parts")}</h2>
-  {L("El ejemplo más completo es un llavero NFC modular con cajones intercambiables, una estación de sobremesa y un clip para mochila. El modelo vive en Fusion con 56 parámetros con nombre, y todas las alturas son múltiplos de la altura de capa (0,2 mm), para que lo que se diseña sea lo que se imprime.", "The most complete example is a modular NFC keyring with swappable drawers, a desk station and a backpack clip. The model lives in Fusion with 56 named parameters, and every height is a multiple of the layer height (0.2 mm), so that what is designed is what gets printed.", "p")}
-  {shot("ia-nfc-v3", 800, 500, "Vista en Fusion del llavero NFC modular: estación de sobremesa, llavero con frontal naranja, cajón intercambiable y clip de mochila", "Fusion view of the modular NFC keyring: desk station, keyring with an orange front, swappable drawer and backpack clip", "Estación, llavero, cajón y clip: cuatro piezas que comparten los mismos parámetros.", "Station, keyring, drawer and clip: four parts sharing the same parameters.")}
-  {L("Antes de imprimir nada, el modelo pasa una revisión:", "Before anything is printed, the model goes through a review:", "p")}
+<section id="llavero" data-reveal>
+  <h2>{L("El llavero NFC: de lo que más orgulloso estoy", "The NFC keyring: what I'm proudest of")}</h2>
+  {L("Quería un llavero NFC que no sirviera para una sola cosa. La idea: una carcasa con un cajón que se saca. Cada cajón lleva su propia pegatina NFC, así que cambiando el cajón el mismo llavero pasa de compartir mi contacto a compartir mis redes. El cajón se queda en su sitio con un imán.", "I wanted an NFC keyring that wasn't good for just one thing. The idea: a shell with a drawer that slides out. Each drawer carries its own NFC sticker, so by swapping the drawer the same keyring goes from sharing my contact details to sharing my socials. A magnet keeps the drawer in place.", "p")}
+  {shot("ia-nfc-abierto", 800, 509, "El llavero NFC con el cajón a medio sacar: se ven la pegatina NFC redonda y el imán", "The NFC keyring with the drawer half out: the round NFC sticker and the magnet are visible", "Por dentro: la pegatina NFC y, al lado, el imán que retiene el cajón.", "Inside: the NFC sticker and, next to it, the magnet that holds the drawer.")}
+  {L("Luego se me fue de las manos (para bien). Le añadí una estación de sobremesa para guardar los cajones y dejar el llavero de pie, y un clip para la correa de la mochila.", "Then it got out of hand (in a good way). I added a desk station to store the drawers and stand the keyring up, and a clip for a backpack strap.", "p")}
+  {shot("ia-nfc-v3", 800, 500, "Vista en Fusion del llavero NFC modular: estación de sobremesa, llavero con frontal naranja, cajón intercambiable y clip de mochila", "Fusion view of the modular NFC keyring: desk station, keyring with an orange front, swappable drawer and backpack clip", "La familia completa: estación, llavero, cajón y clip.", "The whole family: station, keyring, drawer and clip.")}
+  {L("Todo el modelo está en Fusion y depende de 56 medidas con nombre. Si mañana cambio de pegatina o de imán, toco un número y el resto se recoloca. Y todas las alturas son múltiplos de 0,2 mm, que es la altura de capa de mi impresora: lo que dibujo es lo que sale.", "The whole model lives in Fusion and depends on 56 named dimensions. If I switch to a different sticker or magnet tomorrow, I change one number and everything else moves into place. And every height is a multiple of 0.2 mm, my printer's layer height: what I draw is what comes out.", "p")}
+  {L("Antes de imprimir, repaso cuatro cosas:", "Before printing, I go through four things:", "p")}
   <ul>
-    <li>{L("<strong>Interferencias:</strong> cero, también con los cajones y el llavero colocados en la estación.", "<strong>Interferences:</strong> zero, including with the drawers and the keyring placed in the station.")}</li>
-    <li>{L("<strong>Imanes:</strong> alineados entre piezas y con la precarga prevista.", "<strong>Magnets:</strong> aligned between parts, with the intended preload.")}</li>
-    <li>{L("<strong>Voladizos:</strong> ninguno por encima de 45°.", "<strong>Overhangs:</strong> none above 45°.")}</li>
-    <li>{L("<strong>Robustez paramétrica:</strong> diez pruebas que cambian medidas y miran si el modelo se rompe. Una encontró un fallo real: con una pegatina NFC de 30 mm, la ranura atravesaba la base. Se corrigió antes de gastar filamento.", "<strong>Parametric robustness:</strong> ten tests that change dimensions and watch whether the model breaks. One found a real bug: with a 30 mm NFC sticker, the slot cut through the base. It was fixed before any filament was spent.")}</li>
+    <li>{L("<strong>Que nada choque con nada.</strong> Cero interferencias, también con los cajones metidos en la estación.", "<strong>Nothing collides with anything.</strong> Zero interferences, including with the drawers sitting in the station.")}</li>
+    <li>{L("<strong>Que los imanes queden enfrentados</strong> y tiren lo justo.", "<strong>The magnets face each other</strong> and pull just enough.")}</li>
+    <li>{L("<strong>Que no haya voladizos de más de 45°,</strong> para imprimir sin soportes.", "<strong>No overhangs above 45°,</strong> so it prints without supports.")}</li>
+    <li>{L("<strong>Que el modelo aguante cambios.</strong> Diez pruebas moviendo medidas. Una pilló un fallo de verdad: con una pegatina de 30 mm, la ranura atravesaba la base. Mejor enterarse en pantalla que con la pieza en la mano.", "<strong>The model survives changes.</strong> Ten tests moving dimensions around. One caught a real bug: with a 30 mm sticker, the slot cut through the base. Better to find out on screen than with the part in my hand.")}</li>
   </ul>
+  <h3>{L("Y aun así, se partió", "And it still snapped")}</h3>
+  {L("El primer frontal que imprimí se partió al despegarlo de la cama. Ni un golpe ni un tirón: se peló solo. El frontal se desliza por una cola de milano, y esa cola acababa en una arista de 0,02 mm impresa en el aire. No había plástico suficiente para sujetar nada.", "The first front plate I printed snapped as I took it off the bed. No knock, no tug: it just peeled apart. The front slides along a dovetail, and that dovetail ended in a 0.02 mm edge printed in mid-air. There wasn't enough plastic there to hold anything.", "p")}
+  {shot("ia-nfc-llavero", 800, 500, "El llavero NFC con su frontal naranja y, al lado, un cajón suelto con el hueco para la pegatina", "The NFC keyring with its orange front and, next to it, a loose drawer with the recess for the sticker", "El frontal naranja es la pieza que se partió. A su lado, un cajón suelto.", "The orange front is the part that snapped. Next to it, a loose drawer.")}
+  {L("Podía haber toqueteado los ajustes de la impresora hasta que saliera. Preferí arreglar el diseño: un talón de 0,4 mm bajo la cola de milano y el frontal de 1,2 a 1,6 mm de grosor. Ahora la parte más fina mide 0,42 mm y la placa es unas 2,4 veces más rígida. Está pendiente de reimprimir.", "I could have fiddled with the printer settings until it came out. I chose to fix the design instead: a 0.4 mm heel under the dovetail and the front going from 1.2 to 1.6 mm thick. The thinnest part now measures 0.42 mm and the plate is about 2.4 times stiffer. It's waiting to be reprinted.", "p")}
 </section>
 
 <section id="imprimir" data-reveal>
   <h2>{L("Imprimir: del modelo a la placa", "Printing: from model to plate")}</h2>
-  {L("Imprimo con una Bambu Lab A1 con AMS Lite, que cambia entre cuatro filamentos. Los archivos de impresión los genera un script propio que asigna cada pieza a su color. Después, cada placa se lamina por consola y se revisa el resultado: gramos de cada color, tiempo, cambios de filamento y número de pausas.", "I print on a Bambu Lab A1 with an AMS Lite, which switches between four filaments. The print files are generated by a script of my own that assigns each part to its colour. Then every plate is sliced from the command line and the result is reviewed: grams per colour, time, filament changes and number of pauses.", "p")}
+  {L("Imprimo con una Bambu Lab A1 con AMS Lite, que cambia sola entre cuatro colores. Los archivos no los preparo a mano: un script mío coloca las piezas y le dice a la impresora qué color lleva cada una. Después lamino cada placa desde la consola y miro los números: cuántos gramos de cada color, cuánto tarda y cuántas veces se para.", "I print on a Bambu Lab A1 with an AMS Lite, which switches between four colours on its own. I don't prepare the files by hand: a script of mine lays out the parts and tells the printer which colour each one gets. Then I slice every plate from the command line and look at the numbers: how many grams of each colour, how long it takes and how many times it stops.", "p")}
   {shot("ia-placa", 800, 600, "Placa de impresión con siete pares de pendientes pixel art colocados y numerados", "Print plate with seven pairs of pixel-art earrings laid out and numbered", "Una placa completa: siete pares, cuatro colores y ninguna pausa.", "A full plate: seven pairs, four colours and no pauses.")}
-  {L("Esa revisión existe porque la primera vez salió mal: los archivos usaban un perfil de impresora que, en lugar de cambiar de color con el AMS, paraba la impresión para cambiar el filamento a mano. Desde entonces, «cero pausas» es una comprobación más antes de dar un archivo por bueno.", "That review exists because the first time it went wrong: the files used a printer profile which, instead of switching colour through the AMS, stopped the print for a manual filament change. Since then, “zero pauses” is one more check before a file counts as good.", "p")}
+  {L("Lo de mirar las pausas tiene su historia. Las primeras veces, la impresora se paraba y me pedía cambiar el filamento a mano, con el AMS al lado sin hacer nada. El archivo usaba un perfil equivocado. Desde entonces, «cero pausas» va en la lista antes de darle a imprimir.", "There's a story behind checking the pauses. The first few times, the printer stopped and asked me to change the filament by hand, with the AMS sitting right there doing nothing. The file was using the wrong profile. Since then, “zero pauses” is on the checklist before I hit print.", "p")}
 </section>
 
 <section id="fallos" data-reveal>
-  <h2>{L("Cuando falla (porque falla)", "When it fails (because it does)")}</h2>
-  <h3>{L("El frontal que se partió", "The front plate that snapped")}</h3>
-  {L("El primer frontal del llavero se partió al sacarlo de la cama. La causa: la cola de milano que lo sujeta acababa en una arista de 0,02 mm, impresa en voladizo. Los perímetros de fuera apoyaban a medias y se pelaban como una cinta.", "The keyring's first front plate snapped as it came off the bed. The cause: the dovetail that holds it ended in a 0.02 mm edge, printed as an overhang. The outer perimeters were half supported and peeled off like a ribbon.", "p")}
-  {L("La corrección fue de diseño, no de ajustes de impresión: un talón vertical de 0,4 mm bajo la cola y una placa de 1,6 mm en lugar de 1,2. La parte más fina pasa a medir 0,42 mm y la placa es unas 2,4 veces más rígida.", "The fix was in the design, not in print settings: a 0.4 mm vertical heel under the dovetail and a 1.6 mm plate instead of 1.2. The thinnest part now measures 0.42 mm and the plate is about 2.4 times stiffer.", "p")}
-  <h3>{L("El dispensador de vasos, v1 y v2", "The cup dispenser, v1 and v2")}</h3>
-  {L("Un dispensador de vasos de cartón para café, de encimera, impreso entero en PLA: bajas una palanca con el pulgar y cae un vaso. La primera versión impresa no funcionó. El vaso no pasaba por el calibre (0,25 mm de holgura por lado) y, al forzarlo, se rompieron tres piezas entre capas.", "A countertop dispenser for paper coffee cups, printed entirely in PLA: push a lever down with your thumb and one cup drops. The first printed version didn't work. The cup wouldn't pass through the gauge (0.25 mm of clearance per side) and, when forced, three parts broke between layers.", "p")}
+  <h2>{L("El dispensador de vasos: romper para aprender", "The cup dispenser: breaking things to learn")}</h2>
+  {L("Me pidieron un dispensador de vasos de cartón para café: bajas una palanca con el pulgar y cae un vaso. Todo impreso en PLA, sin un solo tornillo.", "I was asked for a dispenser for paper coffee cups: push a lever down with your thumb and one cup drops. All printed in PLA, without a single screw.", "p")}
+  {L("La primera versión fue un desastre con mucha dignidad. El vaso no pasaba: le había dejado 0,25 mm de holgura por lado. Lo forcé un poco (error) y se rompieron tres piezas, todas por la unión entre capas, que es por donde rompe siempre una pieza impresa.", "The first version was a very dignified disaster. The cup wouldn't go through: I had left it 0.25 mm of clearance per side. I forced it a little (mistake) and three parts broke, all along the layer lines, which is where a printed part always breaks.", "p")}
   <div class="duo">
   {shot("ia-dispensador-v1", 800, 800, "Render de la primera versión del dispensador de vasos", "Render of the first version of the cup dispenser", "v1: se rompió al forzar el vaso.", "v1: broke when the cup was forced.")}
-  {shot("ia-dispensador-v2", 800, 800, "Render de la segunda versión del dispensador de vasos, con palanca de pulgar naranja", "Render of the second version of the cup dispenser, with an orange thumb lever", "v2: más holgura y piezas redimensionadas.", "v2: more clearance and resized parts.")}
+  {shot("ia-dispensador-v2", 800, 800, "Render de la segunda versión del dispensador de vasos, con palanca de pulgar naranja", "Render of the second version of the cup dispenser, with an orange thumb lever", "v2: más holgura y piezas más robustas.", "v2: more clearance and sturdier parts.")}
   </div>
-  {L("La segunda versión lleva 1 mm de holgura por lado con costillas de centrado, y las piezas que se rompieron se redimensionaron con un cálculo de esfuerzos: con 100 N en la palanca, la tensión entre capas baja de 117 a 10,5 MPa. El anillo de prueba ya encaja con el vaso; el mecanismo completo está pendiente de probar.", "The second version has 1 mm of clearance per side with centring ribs, and the parts that broke were resized using a stress calculation: with 100 N on the lever, the stress between layers drops from 117 to 10.5 MPa. The test ring already fits the cup; the full mechanism is still to be tested.", "p")}
+  {L("Para la segunda no fui a ojo. Le di 1 mm de holgura por lado, con unas costillas que centran el vaso, y calculé cuánto aguantan las piezas que se habían roto: empujando la palanca con 100 N, la tensión entre capas baja de 117 a 10,5 MPa. El anillo de prueba ya encaja con el vaso. Me falta probar el mecanismo entero, así que todavía no canto victoria.", "For the second one I didn't eyeball it. I gave it 1 mm of clearance per side, with ribs that centre the cup, and calculated how much the broken parts can take: pushing the lever with 100 N, the stress between layers drops from 117 to 10.5 MPa. The test ring already fits the cup. I still have to try the whole mechanism, so I'm not celebrating yet.", "p")}
 </section>
 
 <section id="series" data-reveal>
-  <h2>{L("Series: pixel art generado por script", "Series: script-generated pixel art")}</h2>
-  {L("Para 3DOCNA diseñé una colección de pendientes pixel art de Halloween. Cada diseño es un sprite escrito en un archivo de texto. Un script valida el dibujo (que las piezas queden unidas, que el pendiente cuelgue recto) y genera los sólidos, uno por color.", "For 3DOCNA I designed a collection of pixel-art Halloween earrings. Each design is a sprite written in a text file. A script validates the drawing (that the parts stay connected, that the earring hangs straight) and generates the solids, one per colour.", "p")}
+  <h2>{L("Pendientes pixel art: dibujar con texto", "Pixel-art earrings: drawing with text")}</h2>
+  {L("Para 3DOCNA hice una colección de pendientes de Halloween en pixel art. Cada pendiente es un dibujo hecho con letras en un archivo de texto: una letra, un píxel, un color. Un script comprueba que el dibujo se puede imprimir (que no queden piezas sueltas, que el pendiente cuelgue recto) y lo convierte en un modelo 3D con una pieza por color.", "For 3DOCNA I made a collection of pixel-art Halloween earrings. Each earring is a drawing made of letters in a text file: one letter, one pixel, one colour. A script checks that the drawing can be printed (no loose parts, the earring hangs straight) and turns it into a 3D model with one part per colour.", "p")}
+  {shot("ia-pendientes", 800, 600, "Siete pendientes pixel art de Halloween con sus medidas: calavera, murciélago, fantasma, ojo sangrante, corazón atravesado, boca de vampiro y cuchillo", "Seven pixel-art Halloween earrings with their sizes: skull, bat, ghost, bleeding eye, dagger heart, vampire mouth and cleaver", "Uno de los tres juegos, con sus medidas.", "One of the three sets, with their sizes.")}
   <ul class="numbers">
-    <li><b>17</b>{L("diseños en tres juegos, cada par con su simétrico.", "designs in three sets, each pair with its mirror image.")}</li>
-    <li><b>1,2&nbsp;mm</b>{L("por píxel: tres líneas de boquilla, lo mínimo que sale nítido.", "per pixel: three nozzle lines, the minimum that prints sharp.")}</li>
-    <li><b>101</b>{L("cuerpos regenerados sin Fusion e idénticos a los modelados en Fusion.", "bodies regenerated without Fusion, identical to the ones modelled in Fusion.")}</li>
-    <li><b>0</b>{L("pausas en el laminado de cada placa, con los cuatro colores.", "pauses in the slicing of each plate, with all four colours.")}</li>
+    <li><b>17</b>{L("diseños en tres juegos, cada uno con su pareja en espejo.", "designs in three sets, each with its mirrored twin.")}</li>
+    <li><b>1,2&nbsp;mm</b>{L("mide cada píxel: tres pasadas de boquilla. Más pequeño, se emborrona.", "is the size of each pixel: three nozzle passes. Any smaller and it smudges.")}</li>
+    <li><b>101</b>{L("piezas generadas por el script, idénticas a las que ya tenía modeladas en Fusion.", "parts generated by the script, identical to the ones I had already modelled in Fusion.")}</li>
+    <li><b>0</b>{L("pausas al imprimir cada placa, con los cuatro colores.", "pauses when printing each plate, with all four colours.")}</li>
   </ul>
-  {L("El tercer dato es una comprobación: cuando el conector de Fusion no estaba disponible, los modelos se generaron directamente desde los sprites. Para fiarme de ese camino, regeneré con él los 11 diseños que ya existían en Fusion y comparé los resultados cuerpo a cuerpo.", "The third figure is a check: when the Fusion connector wasn't available, the models were generated straight from the sprites. To trust that path, I used it to regenerate the 11 designs that already existed in Fusion and compared the results body by body.", "p")}
+  {L("Lo de las 101 piezas fue una comprobación. Un día Fusion no conectaba y generé los modelos directamente desde los dibujos. Para fiarme de ese atajo, rehíce con él los 11 pendientes que ya tenía en Fusion y comparé pieza a pieza. Salieron iguales.", "The 101 parts were a sanity check. One day Fusion wouldn't connect and I generated the models straight from the drawings. To trust that shortcut, I used it to redo the 11 earrings I already had in Fusion and compared them part by part. They came out the same.", "p")}
 </section>
 
 <section id="webs" data-reveal>
-  <h2>{L("Webs: tres casos publicados", "Websites: three live cases")}</h2>
-  {L("Las tres están hechas igual. Yo llevo el encargo: qué necesita el negocio, qué contenido va y qué tiene que poder hacer alguien desde el móvil. El código lo escribe en su mayor parte el asistente, y yo reviso cada versión en pantalla antes de publicarla.", "All three were made the same way. I own the brief: what the business needs, what content goes in and what someone has to be able to do from their phone. Most of the code is written by the assistant, and I review each version on screen before publishing it.", "p")}
+  <h2>{L("Webs: tres que ya están funcionando", "Websites: three that are already live")}</h2>
+  {L("Las tres las hice igual. Yo decido qué tiene que poder hacer alguien que entra desde el móvil, qué contenido va y qué sobra. El código lo escribe casi todo el asistente. Y antes de publicar, la reviso yo, pantalla a pantalla.", "I made all three the same way. I decide what someone coming in from their phone has to be able to do, what content goes in and what doesn't belong. The assistant writes almost all the code. And before publishing, I review it myself, screen by screen.", "p")}
 
   <h3>3DOCNA</h3>
-  {L("La web de mi negocio de impresión 3D con Natalia. Tiene catálogo, una cesta para solicitar pedidos sin pagar por adelantado y ajustes de accesibilidad: tema, tamaño del texto y animaciones.", "The website of my 3D-printing business with Natalia. It has a catalogue, a basket to request orders without paying up front, and accessibility settings: theme, text size and animations.", "p")}
+  {L("La web de la tienda que llevamos Natalia y yo. Tiene el catálogo y una cesta para pedir sin pagar nada por adelantado: primero hablamos y luego se imprime. También deja cambiar el tema, el tamaño de la letra y quitar las animaciones.", "The website of the shop Natalia and I run. It has the catalogue and a basket to order without paying anything up front: first we talk, then we print. It also lets you change the theme, the text size and switch off the animations.", "p")}
   {shot("web-3docna", 800, 500, "Portada de la web de 3DOCNA: «Impreso capa a capa en Elda», con la mascota del negocio", "3DOCNA website home: “Printed layer by layer in Elda”, with the shop's mascot", "3docna.netlify.app", "3docna.netlify.app")}
   {visit(WEB_3DOCNA)}
 
   <h3>Peluquería Octavio</h3>
-  {L("La web de una peluquería de Elda. Servicios, galería de trabajos que se amplían al tocarlos, carta de color y cita por WhatsApp. Indica si el salón está abierto en ese momento y tiene modo claro y oscuro.", "The website of a hair salon in Elda. Services, a gallery of their work that enlarges on tap, a colour chart and booking over WhatsApp. It shows whether the salon is open right now and has light and dark modes.", "p")}
+  {L("Una peluquería de Elda. Enseña sus trabajos (tocas una foto y se amplía), tiene una carta de color para inspirarte y un botón para pedir cita por WhatsApp. Y te dice si ahora mismo está abierta, que es lo primero que uno quiere saber.", "A hair salon in Elda. It shows their work (tap a photo and it enlarges), has a colour chart for inspiration and a button to book over WhatsApp. And it tells you whether it's open right now, which is the first thing anyone wants to know.", "p")}
   {shot("web-peluqueria", 800, 500, "Portada de la web de Peluquería Octavio: el logo en un círculo de pincel, rodeado de fotos de trabajos", "Peluquería Octavio website home: the logo inside a brush-stroke circle, surrounded by photos of their work", "peluqueriaoctavio.netlify.app", "peluqueriaoctavio.netlify.app")}
-  {L("Para el mostrador del salón diseñé además un stand con fichas NFC: acercas el móvil y abre el wifi, la web o WhatsApp. Está modelado y listo para imprimir.", "For the salon's counter I also designed a stand with NFC tiles: hold your phone close and it opens the wifi, the website or WhatsApp. It is modelled and ready to print.", "p")}
+  {L("De propina, diseñé para su mostrador un stand con fichas NFC: acercas el móvil y te conecta al wifi, te abre la web o el WhatsApp. Está modelado y listo para imprimir.", "As a bonus, I designed a stand with NFC tiles for their counter: hold your phone close and it connects you to the wifi, or opens the website or WhatsApp. It's modelled and ready to print.", "p")}
   {shot("ia-stand-nfc", 800, 500, "Render del stand NFC de la peluquería: logo y tres fichas con iconos de wifi, web y WhatsApp", "Render of the salon's NFC stand: logo and three tiles with wifi, web and WhatsApp icons", "Stand NFC de mostrador: wifi, web y WhatsApp.", "Counter NFC stand: wifi, web and WhatsApp.")}
   {visit(WEB_PELU)}
 
   <h3>Ziros · La Alkazaba</h3>
-  {L("La web del cuartelillo Ziros para las fiestas de Moros y Cristianos de Elda 2026: menús de cada día, programa, comparsas, mapa y un apartado de logros y estadísticas.", "The website of the Ziros festival house for the Moors and Christians festival in Elda, 2026: daily menus, programme, troupes, map and a section with achievements and stats.", "p")}
+  {L("La web del cuartelillo Ziros para los Moros y Cristianos de Elda de 2026. El menú de cada día, el programa, las comparsas, el mapa y hasta logros y estadísticas, porque en fiestas todo es más divertido si puntúa.", "The website of the Ziros festival house for Elda's Moors and Christians festival in 2026. Each day's menu, the programme, the troupes, the map and even achievements and stats, because during the festival everything is more fun if it scores points.", "p")}
   {shot("web-ziros", 800, 500, "Pantalla de bienvenida de la web de Ziros, La Alkazaba: Moros y Cristianos, Elda 2026", "Welcome screen of the Ziros (La Alkazaba) website: Moors and Christians festival, Elda 2026", "zirosweb.netlify.app", "zirosweb.netlify.app")}
   {visit(WEB_ZIROS)}
 </section>
 
 <section id="certificacion" data-reveal>
   <h2>{L("Certificación", "Certification")}</h2>
-  {L("Usar la IA como herramienta es una parte. La otra es saber integrarla en software, y eso es lo que acredita esta certificación.", "Using AI as a tool is one part. The other is knowing how to build it into software, and that is what this certification covers.", "p")}
+  {L("Usar la IA es una cosa. Saber meterla dentro de un programa es otra, y de eso va esta certificación. Me la saqué en noviembre de 2026.", "Using AI is one thing. Knowing how to build it into a program is another, and that's what this certification is about. I earned it in November 2026.", "p")}
   <div class="callout"><b>AI Engineer for Developers Associate · DataCamp</b>{L("Expedida en noviembre de 2026 · válida hasta noviembre de 2028", "Issued November 2026 · valid until November 2028")} · <span>{L("ID de credencial", "Credential ID")}: <code>AIEDA0019761862659</code></span></div>
   <p><a class="btn btn--ink" href="{DATACAMP}" target="_blank" rel="noopener">{L("Verificar credencial", "Verify credential")}{icon("ext", "arrow")}</a></p>
 </section>
 
 <section id="limites" data-reveal>
-  <h2>{L("Lo que no delego", "What I don't delegate")}</h2>
+  <h2>{L("Lo que no le dejo a la IA", "What I don't leave to the AI")}</h2>
   <ul>
-    <li>{L("<strong>Las medidas.</strong> Se toman con calibre; no se suponen.", "<strong>The measurements.</strong> They are taken with callipers; never assumed.")}</li>
-    <li>{L("<strong>Decidir qué está terminado.</strong> Un modelo sin errores no es una pieza que funciona.", "<strong>Deciding what is finished.</strong> A model with no errors is not a part that works.")}</li>
-    <li>{L("<strong>Qué se publica.</strong> Dejé fuera de la tienda unos pendientes de un personaje con derechos de autor, aunque ya estaban diseñados.", "<strong>What gets published.</strong> I kept a pair of earrings of a copyrighted character out of the shop, even though they were already designed.")}</li>
-    <li>{L("<strong>La última revisión.</strong> Antes de imprimir o de publicar una web, lo miro yo.", "<strong>The last review.</strong> Before printing or publishing a website, I look at it myself.")}</li>
+    <li>{L("<strong>Medir.</strong> Las medidas salen del calibre, no de una suposición.", "<strong>Measuring.</strong> Dimensions come from the callipers, not from a guess.")}</li>
+    <li>{L("<strong>Decir «ya está».</strong> Que el modelo no dé errores no significa que la pieza funcione.", "<strong>Saying “it's done”.</strong> A model with no errors doesn't mean the part works.")}</li>
+    <li>{L("<strong>Decidir qué se publica.</strong> Tenía diseñados unos pendientes de un personaje con derechos de autor y se quedaron en el cajón.", "<strong>Deciding what gets published.</strong> I had designed a pair of earrings of a copyrighted character, and they stayed in the drawer.")}</li>
+    <li>{L("<strong>La última mirada.</strong> Antes de imprimir o de publicar una web, lo reviso yo.", "<strong>The last look.</strong> Before printing or publishing a website, I check it myself.")}</li>
   </ul>
 </section>
 """
-    cover = f"""<figure class="case-cover-fig"><div class="case-cover skel">{pic("ia-pendientes", "Siete pendientes pixel art de Halloween con sus medidas: calavera, murciélago, fantasma, ojo sangrante, corazón atravesado, boca de vampiro y cuchillo", "Seven pixel-art Halloween earrings with their sizes: skull, bat, ghost, bleeding eye, dagger heart, vampire mouth and cleaver", 800, 600, "(max-width: 760px) 100vw, 1120px", eager=True)}</div><figcaption>{L("Uno de los tres juegos de pendientes: cada diseño sale de un sprite y un script.", "One of the three earring sets: each design comes from a sprite and a script.")}</figcaption></figure>"""
+    cover = f"""<figure class="case-cover-fig"><div class="case-cover skel">{pic("ia-nfc-llavero", "El llavero NFC modular con su frontal naranja y, al lado, un cajón intercambiable", "The modular NFC keyring with its orange front and, next to it, a swappable drawer", 800, 500, "(max-width: 760px) 100vw, 1120px", eager=True)}</div><figcaption>{L("Mi llavero NFC modular, tal como está modelado en Fusion.", "My modular NFC keyring, as modelled in Fusion.")}</figcaption></figure>"""
     case_page(
         file="ia.html",
         title="IA aplicada",
         title_en="Applied AI",
         h1=L("Yo dirijo, la IA ejecuta y yo verifico", "I direct, AI executes and I verify"),
-        lede=L("Cómo uso la IA para modelar piezas, imprimirlas en 3D y publicar webs, con ejemplos reales: lo que salió bien, lo que se rompió y cómo se corrigió.", "How I use AI to model parts, 3D-print them and publish websites, with real examples: what went well, what broke and how it was fixed."),
+        lede=L("Cómo trabajo con IA de verdad: el llavero NFC del que más orgulloso estoy, lo que se me rompió por el camino y tres webs que ya están funcionando.", "How I actually work with AI: the NFC keyring I'm proudest of, what broke along the way and three websites that are already live."),
         eyebrow=L("Cómo trabajo · IA aplicada", "How I work · Applied AI"),
         facts=[("Método", "Method", L("Dirijo · ejecuta · verifico", "Direct · execute · verify")),
                ("Herramientas", "Tools", "Claude Code · Autodesk Fusion · Python · Bambu Studio"),
                ("Impresora", "Printer", "Bambu Lab A1 + AMS Lite"),
                ("Certificación", "Certification", f'<a class="link" href="{DATACAMP}" target="_blank" rel="noopener">AI Engineer for Developers · DataCamp</a>')],
         cover=cover,
-        toc=[("metodo", "El método", "The method"), ("modelar", "Modelar", "Modelling"), ("imprimir", "Imprimir", "Printing"), ("fallos", "Cuando falla", "When it fails"), ("series", "Series", "Series"), ("webs", "Webs", "Websites"), ("certificacion", "Certificación", "Certification"), ("limites", "Lo que no delego", "What I don't delegate")],
+        toc=[("metodo", "El método", "The method"), ("llavero", "El llavero NFC", "The NFC keyring"), ("imprimir", "Imprimir", "Printing"), ("fallos", "El dispensador", "The dispenser"), ("series", "Pendientes pixel art", "Pixel-art earrings"), ("webs", "Webs", "Websites"), ("certificacion", "Certificación", "Certification"), ("limites", "Lo que no le dejo", "What I keep")],
         body=body,
         prev=("tfg-superresolucion.html", L("TFG: superresolución con IA", "Thesis: AI super-resolution")),
         nxt=("castle-of-shadows.html", "Castle of Shadows"),
-        desc_es="Cómo usa Octavio Gregorio la IA para modelar en Fusion, imprimir en 3D y publicar webs: método, ejemplos reales, fallos corregidos y certificación AI Engineer de DataCamp.",
-        desc_en="How Octavio Gregorio uses AI to model in Fusion, 3D-print and publish websites: method, real examples, fixed failures and DataCamp's AI Engineer certification.",
-        extra_ld={"image": BASE + "assets/img/work/ia-pendientes-1600.webp", "keywords": "IA aplicada, Claude Code, Autodesk Fusion, impresión 3D, Bambu Lab A1, pixel art, desarrollo web"},
+        desc_es="Cómo trabaja Octavio Gregorio con IA: un llavero NFC modular diseñado en Fusion, impresión 3D con sus fallos y arreglos, tres webs publicadas y la certificación AI Engineer de DataCamp.",
+        desc_en="How Octavio Gregorio works with AI: a modular NFC keyring designed in Fusion, 3D printing with its failures and fixes, three live websites and DataCamp's AI Engineer certification.",
+        extra_ld={"image": BASE + "assets/img/work/ia-nfc-llavero-1600.webp", "keywords": "IA aplicada, Claude Code, Autodesk Fusion, llavero NFC, impresión 3D, Bambu Lab A1, pixel art, desarrollo web"},
         lightbox_on=True,
         crumb_parent=("IA", "AI", "index.html#ia"),
         nav="ai",

@@ -626,7 +626,7 @@ def index():
       <div class="case-media skel">{pic("ia-nfc-llavero", "El llavero NFC modular con su frontal naranja y, al lado, un cajón intercambiable", "The modular NFC keyring with its orange front and, next to it, a swappable drawer", 800, 500, "(max-width: 760px) 100vw, 620px")}</div>
       <div class="case-body">
         <p class="case-kicker"><span>2026</span><span>{L("Proyecto propio", "Personal project")}</span><span>{L("Diseño e impresión 3D", "Design & 3D printing")}</span></p>
-        <h3 class="case-title">{L("El llavero NFC del que más orgulloso estoy", "The NFC keyring I'm proudest of")}</h3>
+        <h3 class="case-title">{L("Mi llavero NFC: el proyecto en 3D del que más orgulloso estoy", "My NFC keyring: the 3D project I'm proudest of")}</h3>
         <p class="case-desc">{L("Un llavero con un cajón imantado: cambias el cajón y el mismo llavero comparte tu contacto o tus redes. Lo diseñé en Fusion con ayuda de IA, se me partió la primera vez que lo imprimí y aquí cuento cómo lo arreglé.", "A keyring with a magnetic drawer: swap the drawer and the same keyring shares your contact details or your socials. I designed it in Fusion with the help of AI, it snapped the first time I printed it, and here I explain how I fixed it.")}</p>
         <span class="case-more">{L("Ver cómo lo hice", "See how I made it")}{icon("arrow", "arrow")}</span>
       </div>
@@ -828,7 +828,7 @@ def ia():
 </section>
 
 <section id="llavero" data-reveal>
-  <h2>{L("El llavero NFC: de lo que más orgulloso estoy", "The NFC keyring: what I'm proudest of")}</h2>
+  <h2>{L("El llavero NFC: el proyecto en 3D del que más orgulloso estoy", "The NFC keyring: the 3D project I'm proudest of")}</h2>
   {L("Quería un llavero NFC que no sirviera para una sola cosa. La idea: una carcasa con un cajón que se saca. Cada cajón lleva su propia pegatina NFC, así que cambiando el cajón el mismo llavero pasa de compartir mi contacto a compartir mis redes. El cajón se queda en su sitio con un imán.", "I wanted an NFC keyring that wasn't good for just one thing. The idea: a shell with a drawer that slides out. Each drawer carries its own NFC sticker, so by swapping the drawer the same keyring goes from sharing my contact details to sharing my socials. A magnet keeps the drawer in place.", "p")}
   {shot("ia-nfc-abierto", 800, 509, "El llavero NFC con el cajón a medio sacar: se ven la pegatina NFC redonda y el imán", "The NFC keyring with the drawer half out: the round NFC sticker and the magnet are visible", "Por dentro: la pegatina NFC y, al lado, el imán que retiene el cajón.", "Inside: the NFC sticker and, next to it, the magnet that holds the drawer.")}
   {L("Luego se me fue de las manos (para bien). Le añadí una estación de sobremesa para guardar los cajones y dejar el llavero de pie, y un clip para la correa de la mochila.", "Then it got out of hand (in a good way). I added a desk station to store the drawers and stand the keyring up, and a clip for a backpack strap.", "p")}
@@ -923,7 +923,7 @@ def ia():
         title="IA aplicada",
         title_en="Applied AI",
         h1=L("Yo dirijo, la IA ejecuta y yo verifico", "I direct, AI executes and I verify"),
-        lede=L("Cómo trabajo con IA de verdad: el llavero NFC del que más orgulloso estoy, lo que se me rompió por el camino y tres webs que ya están funcionando.", "How I actually work with AI: the NFC keyring I'm proudest of, what broke along the way and three websites that are already live."),
+        lede=L("Cómo trabajo con IA de verdad: mi llavero NFC, que es el proyecto en 3D del que más orgulloso estoy, lo que se me rompió por el camino y tres webs que ya están funcionando.", "How I actually work with AI: my NFC keyring, the 3D project I'm proudest of, what broke along the way and three websites that are already live."),
         eyebrow=L("Cómo trabajo · IA aplicada", "How I work · Applied AI"),
         facts=[("Método", "Method", L("Dirijo · ejecuta · verifico", "Direct · execute · verify")),
                ("Herramientas", "Tools", "Claude Code · Autodesk Fusion · Python · Bambu Studio"),

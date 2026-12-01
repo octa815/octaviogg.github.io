@@ -153,14 +153,6 @@ h1, h2, h3 { text-wrap: balance; }
   line-height: 1.02;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-
 .muted { color: var(--ink-2); }
 
 .link {
@@ -198,15 +190,9 @@ mark, .mark {
 
 .section-head {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px 20px;
   margin-bottom: clamp(32px, 5vw, 56px);
-}
-.section-head .num {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--accent);
 }
 .section-head h2 {
   font-family: var(--font-display);
@@ -216,7 +202,6 @@ mark, .mark {
   letter-spacing: -0.02em;
 }
 .section-head p {
-  grid-column: 2;
   max-width: 60ch;
   color: var(--ink-2);
 }
@@ -467,20 +452,6 @@ mark, .mark {
   color: var(--ink-2);
   margin-bottom: 28px;
 }
-.status .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 50%, transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .status .dot { animation: pulse 2.4s var(--ease-out) infinite; }
-}
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 45%, transparent); }
-  70%, 100% { box-shadow: 0 0 0 8px transparent; }
-}
 
 .hero h1 {
   font-size: clamp(2.9rem, 7.4vw, 5.6rem);
@@ -503,15 +474,6 @@ mark, .mark {
   gap: 12px;
   align-items: center;
 }
-.hero-note {
-  margin-top: 18px;
-  font-size: 0.9rem;
-  color: var(--ink-3);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.hero-note svg { width: 16px; height: 16px; }
 
 .portrait {
   position: relative;
@@ -641,13 +603,11 @@ mark, .mark {
   font-weight: 500;
   color: var(--accent);
 }
-.case-more .arrow { transition: transform var(--dur-fast) var(--ease-out); }
 .case-card:active .case-media { transform: scale(0.99); }
 .case-media { transition: transform var(--dur-press) var(--ease-out); }
 
 @media (hover: hover) and (pointer: fine) {
   .case-card:hover .case-media img { transform: scale(1.03); }
-  .case-card:hover .case-more .arrow { transform: translateX(4px); }
   .case-card:hover .case-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; text-decoration-color: var(--line-strong); }
 }
 
@@ -767,8 +727,6 @@ mark, .mark {
 }
 
 .ways { list-style: none; padding: 0; margin-top: 28px; display: grid; gap: 16px; }
-.ways li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
-.ways .n { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); padding-top: 2px; }
 .ways b { display: block; font-weight: 600; }
 .ways li div > span { color: var(--ink-2); font-size: 0.98rem; }
 
@@ -2031,17 +1989,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
 
 /* ---------- Section heads ---------- */
 .section-head { gap: 10px 20px; }
-.section-head .num {
-  display: inline-grid;
-  place-items: center;
-  width: 2.5em;
-  height: 2.5em;
-  align-self: start;
-  margin-top: 0.55em;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 0.8rem;
-}
 .section-head h2 { font-size: clamp(2.2rem, 5.4vw, 4.2rem); line-height: 1.02; }
 
 .group-head {
@@ -2062,16 +2009,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
 .group-head .px { width: 10px; height: 10px; background: var(--accent); }
 .group-head--ai { margin-top: clamp(56px, 8vw, 104px); }
 .group-head--ai .px { background: var(--gold); }
-.tag-ai {
-  margin-left: auto;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: var(--gold-ink);
-  font-size: 0.72rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
 
 /* ---------- Work: AI group ---------- */
 .case-card--flip { grid-template-columns: 1fr 1.3fr; }
@@ -2142,7 +2079,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
   }
   .ai-grid::-webkit-scrollbar { display: none; }
   .ai-card { flex: 0 0 82vw; scroll-snap-align: start; }
-  .tag-ai { margin-left: 0; }
 }
 
 /* ---------- AI band ---------- */
@@ -2170,7 +2106,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
   -webkit-mask: var(--px-tile) 0 0 / var(--px) var(--px);
   mask: var(--px-tile) 0 0 / var(--px) var(--px);
 }
-.band .section-head .num { background: var(--gold); color: var(--gold-ink); }
 .band .section-head p { color: var(--band-2); max-width: 62ch; }
 .band .section-head h2.band-title { font-size: clamp(2.5rem, 7.2vw, 5.8rem); line-height: 0.98; }
 .band-title em { font-weight: 300; font-style: italic; color: var(--gold); }
@@ -2320,7 +2255,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
 
 /* ---------- Contact ---------- */
 .section--contact .section-head h2 { font-size: clamp(3.4rem, 12vw, 9rem); line-height: 0.92; letter-spacing: -0.035em; }
-.section--contact .section-head .num { margin-top: 1.2em; }
 
 /* ---------- AI page ---------- */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-block: 2em; }
@@ -2361,7 +2295,6 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
     transition: background-color var(--dur-fast) ease, scale var(--dur-fast) var(--ease-out);
   }
   .rail a.is-active::after { background: var(--accent); scale: 1.5; }
-  .rail-n { display: none; }
   .rail-t {
     position: absolute;
     right: 28px;
@@ -2456,18 +2389,14 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
   .hero-sub { grid-column: 1 / -1; grid-row: 4; margin: 18px 0 0; font-size: 0.98rem; }
   .hero-actions { grid-column: 1 / -1; grid-row: 5; margin-top: 22px; }
   .hero-actions .btn { flex: 1 1 auto; }
-  .hero-note { grid-column: 1 / -1; grid-row: 6; }
   .hero .proof { margin-top: 28px; }
   .ticker { margin-top: 26px; }
 
   .section { padding-block: 64px; }
   .section-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
-  .section-head .num { margin-top: 0; }
-  .section-head p { grid-column: 1; }
   .section-head h2 { font-size: clamp(2.1rem, 10vw, 3rem); }
   .band .section-head h2.band-title { font-size: clamp(2.6rem, 13.5vw, 4rem); }
   .section--contact .section-head h2 { font-size: clamp(3.6rem, 21vw, 6rem); }
-  .section--contact .section-head .num { margin-top: 0; }
 
   /* Full-bleed media for the engineering cases */
   #trabajo .cases { gap: 40px; }

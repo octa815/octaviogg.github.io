@@ -346,15 +346,15 @@ def cta_band():
       <h2>{L("¿Buscas a alguien para un equipo así?", "Looking for someone for a team like this?")}</h2>
       <p>{L("Disponible para incorporación inmediata. Suelo responder en menos de 24 h.", "Available to start now. I usually reply within 24 h.")}</p>
     </div>
-    <a class="btn" href="index.html#contacto">{L("Escríbeme", "Get in touch")}{icon("arrow", "arrow")}</a>
+    <a class="btn" href="index.html#contacto">{L("Escríbeme", "Get in touch")}</a>
   </div>
 </section>"""
 
 
 def next_case(prev, nxt):
     return f"""<nav class="wrap next-case" aria-label="Más proyectos" data-es-aria-label="Más proyectos" data-en-aria-label="More work">
-  <a href="{prev[0]}"><small>← {L("Anterior", "Previous")}</small><b>{prev[1]}</b></a>
-  <a href="{nxt[0]}"><small>{L("Siguiente", "Next")} →</small><b>{nxt[1]}</b></a>
+  <a href="{prev[0]}"><small>{L("Anterior", "Previous")}</small><b>{prev[1]}</b></a>
+  <a href="{nxt[0]}"><small>{L("Siguiente", "Next")}</small><b>{nxt[1]}</b></a>
 </nav>"""
 
 
@@ -379,10 +379,10 @@ FAQ = [
      "NOW. I just finished my degree in 2026 and I'm available to start immediately."),
     ("¿Qué tipo de puesto buscas?", "What kind of role are you after?",
      "Gestión de proyectos tecnológicos (project manager, producer, coordinación técnica) o desarrollo en cualquier entorno tecnológico. Donde mejor encajo es en un sitio en el que pueda organizar el trabajo del equipo sin perder el contacto con el código ni con las personas.",
-     "Tech project management (project manager, producer, technical coordination) or development in any tech environment. I fit best where I can organise a team's work without losing touch with the code — or with the people."),
+     "Tech project management (project manager, producer, technical coordination) or development in any tech environment. I fit best where I can organise a team's work without losing touch with the code or with the people."),
     ("¿Has coordinado equipos de verdad?", "Have you actually led teams?",
-     "En la carrera, sí, y de forma continuada: en Castle of Shadows (Zero Studios) y en Tower Hero (PocketBoy) coordiné al equipo durante todo el curso: reparto de tareas, prioridades y seguimiento de entregas. En casi todos los proyectos en grupo acabé haciendo ese papel. Aún no lo he hecho en una empresa, y es justo lo que busco.",
-     "At university, yes, consistently: on Castle of Shadows (Zero Studios) and Tower Hero (PocketBoy) I coordinated the team for the whole year — task split, priorities and delivery tracking. I ended up in that role in almost every group project. I haven't done it inside a company yet, and that's exactly what I'm looking for."),
+     "En la carrera, sí, y de forma continuada. En Castle of Shadows (Zero Studios) y en Tower Hero (PocketBoy) coordiné al equipo durante todo el curso: reparto de tareas, prioridades y seguimiento de entregas. En casi todos los proyectos en grupo acabé haciendo ese papel. Aún no lo he hecho en una empresa, y es justo lo que busco.",
+     "At university, yes, consistently. On Castle of Shadows (Zero Studios) and Tower Hero (PocketBoy) I coordinated the team for the whole year: task split, priorities and delivery tracking. I ended up in that role in almost every group project. I haven't done it inside a company yet, and that's exactly what I'm looking for."),
     ("¿Cómo usas la IA en tu trabajo?", "How do you use AI in your work?",
      'Como a un compañero muy rápido al que hay que explicarle bien las cosas. Yo decido qué hay que hacer y cuándo está terminado; la IA modela, escribe scripts o monta la web, y yo lo reviso todo con medidas y pruebas antes de fiarme. También tengo la certificación AI Engineer for Developers Associate de DataCamp, por si alguien pide papeles. <a class="link" href="ia.html">Aquí hay ejemplos</a>.',
      'Like a very fast teammate who needs things explained properly. I decide what has to be done and when it is finished; the AI models, writes scripts or builds the website, and I review all of it with measurements and tests before I trust it. I also hold DataCamp\'s AI Engineer for Developers Associate certification, in case anyone asks for paperwork. <a class="link" href="ia.html">Examples here</a>.'),
@@ -444,7 +444,7 @@ def web_card(*, i, name, host, url, shot, alt_es, alt_en, kick, desc):
           <p class="case-kicker">{kick}</p>
           <h4 class="ai-title">{name}</h4>
           <p class="case-desc">{desc}</p>
-          <p class="ai-links"><a class="link" href="{url}" target="_blank" rel="noopener">{L("Ver la web", "Visit the site")}{icon("ext", "go")}</a><a class="link" href="ia.html#webs">{L("Cómo se hizo", "How it was made")}{icon("arrow", "go")}</a></p>
+          <p class="ai-links"><a class="link" href="{url}" target="_blank" rel="noopener">{L("Ver la web", "Visit the site")}{icon("ext", "go")}</a><a class="link" href="ia.html#webs">{L("Cómo se hizo", "How it was made")}</a></p>
         </div>
       </article>"""
 
@@ -505,7 +505,7 @@ def index():
         for i, (qe, qn, ae, an) in enumerate(FAQ)
     )
     cert_feat, cert_rows = certs_html()
-    rail = "".join(f'<li><a href="#{sid}"><span class="rail-n">{n}</span><span class="rail-t">{L(es, en)}</span></a></li>' for sid, n, es, en in SECTIONS)
+    rail = "".join(f'<li><a href="#{sid}"><span class="rail-t">{L(es, en)}</span></a></li>' for sid, _, es, en in SECTIONS)
     tick_items = [("Gestión de proyectos", "Project management"), ("C++", "C++"), ("Ensamblador Z80", "Z80 assembly"), ("OpenGL", "OpenGL"),
                   ("IA aplicada", "Applied AI"), ("Impresión 3D", "3D printing"), ("Python", "Python"), ("React", "React"),
                   ("Autodesk Fusion", "Autodesk Fusion"), ("Blender", "Blender"), ("Game Boy", "Game Boy"), ("Coordinación de equipos", "Team coordination")]
@@ -540,7 +540,7 @@ def index():
 <section class="hero" id="inicio" aria-labelledby="hero-title">
   <div class="hero-pixels" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <p class="status" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>{L("Disponible ahora · Elda, Alicante", "Available now · Elda, Alicante")}</p>
+    <p class="status" data-enter style="--i:0">{L("Disponible ahora · Elda, Alicante", "Available now · Elda, Alicante")}</p>
     <h1 id="hero-title" class="display hero-name" data-enter style="--i:1"><span class="hn hn-1">Octavio</span> <span class="hn hn-2">Gregorio</span> <span class="hn hn-3 light">Guerrero</span></h1>
     <figure class="portrait" data-enter>
       <div class="photo">
@@ -558,10 +558,9 @@ def index():
       <p class="lede" data-enter style="--i:2">{L("Ingeniero multimedia. Programo, coordino equipos, organizo el trabajo y <em>me preocupo por el producto</em>.", "Multimedia engineer. I code, lead teams, organise the work and <em>care about the product</em>.")}</p>
       <p class="hero-sub" data-enter style="--i:3">{L("También trabajo con IA, como con un compañero nuevo: le explico bien qué quiero y luego reviso todo lo que me entrega.", "I also work with AI, the way you would with a new teammate: I explain clearly what I want and then review everything it hands me.")}</p>
       <div class="hero-actions" data-enter style="--i:4" data-cta-trigger>
-        <a class="btn btn--primary" href="#contacto">{L("Escríbeme", "Get in touch")}{icon("arrow", "arrow")}<small class="tiny">{L("porfa :)", "please :)")}</small></a>
+        <a class="btn btn--primary" href="#contacto">{L("Escríbeme", "Get in touch")}<small class="tiny">{L("porfa :)", "please :)")}</small></a>
         <a class="btn" href="cv_octavio_gregorio.pdf" download>{icon("download", "arrow-down")}{L("Descargar CV", "Download CV")}</a>
       </div>
-      <p class="hero-note" data-enter style="--i:5">{icon("clock")}{L("Suelo responder en menos de 24 h", "I usually reply within 24 h")}</p>
     </div>
   </div>
 
@@ -582,9 +581,7 @@ def index():
 <section class="section" id="trabajo" aria-labelledby="work-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">01</span>
       <h2 id="work-title">{L("Proyectos elegidos", "Selected work")}</h2>
-      <p>{L("Lo que estudié y lo que hago por mi cuenta: videojuegos e ingeniería, y las piezas y webs que saco adelante con ayuda de la IA.", "What I studied and what I do on my own: games and engineering, plus the parts and websites I get done with the help of AI.")}</p>
     </div>
 
     <h3 class="group-head" data-reveal><span class="px" aria-hidden="true"></span>{L("Ingeniería y juegos", "Engineering & games")}</h3>
@@ -595,7 +592,7 @@ def index():
           <p class="case-kicker"><span>2025–26</span><span>TFG · {L("Investigación", "Research")}</span><span>10 · MH</span></p>
           <h3 class="case-title">{L("Reescalar juegos con IA usando la GPU que nadie usa", "Upscaling games with AI on the GPU nobody uses")}</h3>
           <p class="case-desc">{L("Un sistema que captura cada frame del juego y se lo pasa a la GPU integrada para reconstruirlo a resolución completa en tiempo real.", "A system that grabs every game frame and hands it to the integrated GPU to rebuild it at full resolution in real time.")}</p>
-          <span class="case-more">{L("Leer el caso", "Read the case study")}{icon("arrow", "arrow")}</span>
+          <span class="case-more">{L("Leer el caso", "Read the case study")}</span>
         </div>
       </a>
 
@@ -605,7 +602,7 @@ def index():
           <p class="case-kicker"><span>2025–26</span><span>Zero Studios</span><span>{L("Coordinador y programador", "Lead & programmer")}</span></p>
           <h3 class="case-title">Castle of Shadows</h3>
           <p class="case-desc">{L("Juego 3D de acción sobre un motor propio. Coordiné al equipo, programé el motor y sacamos el producto adelante.", "3D action game on an in-house engine. I led the team, programmed the engine and we shipped the product.")}</p>
-          <span class="case-more">{L("Leer el caso", "Read the case study")}{icon("arrow", "arrow")}</span>
+          <span class="case-more">{L("Leer el caso", "Read the case study")}</span>
         </div>
       </a>
 
@@ -615,20 +612,20 @@ def index():
           <p class="case-kicker"><span>2025</span><span>PocketBoy</span><span>{L("PM y programador", "PM & programmer")}</span></p>
           <h3 class="case-title">Tower Hero</h3>
           <p class="case-desc">{L("Un tower defense para Game Boy escrito en ensamblador. Entrada oficial de GBRetroDev'25.", "A Game Boy tower defense written in assembly. Official GBRetroDev'25 entry.")}</p>
-          <span class="case-more">{L("Leer el caso", "Read the case study")}{icon("arrow", "arrow")}</span>
+          <span class="case-more">{L("Leer el caso", "Read the case study")}</span>
         </div>
       </a>
     </div>
 
-    <h3 class="group-head group-head--ai" data-reveal><span class="px" aria-hidden="true"></span>{L("Fabricación y web con IA", "Making & web, with AI")}<span class="tag-ai">{L("Yo dirijo · la IA ejecuta · yo verifico", "I direct · AI executes · I verify")}</span></h3>
+    <h3 class="group-head group-head--ai" data-reveal><span class="px" aria-hidden="true"></span>{L("Fabricación y web con IA", "Making & web, with AI")}</h3>
 
     <a class="case-card case-card--wide case-card--flip" href="ia.html#llavero" data-reveal>
       <div class="case-media skel">{pic("ia-nfc-llavero", "El llavero NFC modular con su frontal naranja y, al lado, un cajón intercambiable", "The modular NFC keyring with its orange front and, next to it, a swappable drawer", 800, 500, "(max-width: 760px) 100vw, 620px")}</div>
       <div class="case-body">
         <p class="case-kicker"><span>2026</span><span>{L("Proyecto propio", "Personal project")}</span><span>{L("Diseño e impresión 3D", "Design & 3D printing")}</span></p>
         <h3 class="case-title">{L("Mi llavero NFC: el proyecto en 3D del que más orgulloso estoy", "My NFC keyring: the 3D project I'm proudest of")}</h3>
-        <p class="case-desc">{L("Un llavero con un cajón imantado: cambias el cajón y el mismo llavero comparte tu contacto o tus redes. Lo diseñé en Fusion con ayuda de IA, se me partió la primera vez que lo imprimí y aquí cuento cómo lo arreglé.", "A keyring with a magnetic drawer: swap the drawer and the same keyring shares your contact details or your socials. I designed it in Fusion with the help of AI, it snapped the first time I printed it, and here I explain how I fixed it.")}</p>
-        <span class="case-more">{L("Ver cómo lo hice", "See how I made it")}{icon("arrow", "arrow")}</span>
+        <p class="case-desc">{L("Un llavero con un cajón imantado. Cambias el cajón y el mismo llavero comparte tu contacto o tus redes. Lo diseñé en Fusion con ayuda de IA, se me partió la primera vez que lo imprimí y aquí cuento cómo lo arreglé.", "A keyring with a magnetic drawer. Swap the drawer and the same keyring shares your contact details or your socials. I designed it in Fusion with the help of AI, it snapped the first time I printed it, and here I explain how I fixed it.")}</p>
+        <span class="case-more">{L("Ver cómo lo hice", "See how I made it")}</span>
       </div>
     </a>
 
@@ -671,7 +668,6 @@ def index():
   <div class="band-pixels" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">02</span>
       <h2 id="ia-title" class="band-title">{L("Yo dirijo. La IA ejecuta. <em>Yo verifico.</em>", "I direct. AI executes. <em>I verify.</em>")}</h2>
       <p>{L("No le pido a la IA que piense por mí. Le pido que haga rápido lo que yo ya sé cómo quiero: modelar una pieza, preparar una impresión, montar una web. Las medidas, las decisiones y el «esto ya está» son cosa mía.", "I don't ask AI to think for me. I ask it to do quickly what I already know how I want: model a part, prepare a print, put a website together. The measurements, the decisions and the “this is done” are on me.")}</p>
     </div>
@@ -690,7 +686,7 @@ def index():
     </ul>
 
     <div class="band-cta" data-reveal>
-      <a class="btn btn--gold" href="ia.html">{L("Ver cómo trabajo con IA", "See how I work with AI")}{icon("arrow", "arrow")}</a>
+      <a class="btn btn--gold" href="ia.html">{L("Ver cómo trabajo con IA", "See how I work with AI")}</a>
       <a class="band-cert" href="#formacion">{icon("check")}<span>AI Engineer for Developers Associate · DataCamp 2026</span></a>
     </div>
   </div>
@@ -700,7 +696,6 @@ def index():
 <section class="section" id="sobre-mi" aria-labelledby="about-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">03</span>
       <h2 id="about-title">{L("Sobre mí", "About")}</h2>
     </div>
     <div class="about-grid">
@@ -708,9 +703,9 @@ def index():
         {L("Me gradué en Ingeniería Multimedia en la Universidad de Alicante en 2026. Vengo de los videojuegos, pero lo que más disfruto es que un proyecto con mucha gente salga bien.", "I graduated in Multimedia Engineering from the University of Alicante in 2026. I come from games, but what I enjoy most is a project with lots of people going well.", "p")}
         {L("En casi todos los trabajos en grupo de la carrera acabé coordinando: repartir tareas, marcar un ritmo y decidir qué se recorta cuando no llega el tiempo. Por eso busco puestos de <strong>gestión de proyectos tecnológicos</strong> sin dejar de tocar código.", "In almost every group project at university I ended up coordinating: splitting tasks, setting a pace and deciding what gets cut when time runs out. That's why I'm looking for <strong>tech project management</strong> roles where I still touch code.", "p")}
         <ul class="ways">
-          <li><span class="n">01</span><div><b>{L("Organizo antes de programar", "I plan before I code")}</b>{L("Tareas repartidas, ritmos claros y todo el mundo sabiendo qué toca esta semana.", "Tasks split, a clear pace, and everyone knowing what this week is for.")}</div></li>
-          <li><span class="n">02</span><div><b>{L("Que salga adelante", "Ship it first")}</b>{L("Lo importante es entregar; el detalle se pule sobre algo que ya funciona.", "Delivering comes first; polish happens on something that already works.")}</div></li>
-          <li><span class="n">03</span><div><b>{L("Aprendo lo que haga falta", "I learn what the project needs")}</b>{L("De ensamblador Z80 a OpenCL: si el proyecto lo pide, me pongo.", "From Z80 assembly to OpenCL: if the project needs it, I pick it up.")}</div></li>
+          <li><div><b>{L("Organizo antes de programar", "I plan before I code")}</b>{L("Tareas repartidas, ritmos claros y todo el mundo sabiendo qué toca esta semana.", "Tasks split, a clear pace, and everyone knowing what this week is for.")}</div></li>
+          <li><div><b>{L("Que salga adelante", "Ship it first")}</b>{L("Lo importante es entregar; el detalle se pule sobre algo que ya funciona.", "Delivering comes first; polish happens on something that already works.")}</div></li>
+          <li><div><b>{L("Aprendo lo que haga falta", "I learn what the project needs")}</b>{L("De ensamblador Z80 a OpenCL: si el proyecto lo pide, me pongo.", "From Z80 assembly to OpenCL: if the project needs it, I pick it up.")}</div></li>
         </ul>
       </div>
       <div data-reveal style="--i:1">
@@ -734,9 +729,7 @@ def index():
 <section class="section" id="formacion" aria-labelledby="edu-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">04</span>
       <h2 id="edu-title">{L("Formación y cursos", "Education & courses")}</h2>
-      <p>{L("Lo que he estudiado y lo que puedo demostrar con un enlace.", "What I've studied, and what I can prove with a link.")}</p>
     </div>
     <div class="edu-grid">
       <div class="cert-stack">
@@ -753,7 +746,6 @@ def index():
 <section class="section" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">05</span>
       <h2 id="faq-title">{L("Lo que me preguntan los entrevistadores en la primera llamada", "What interviewers ask me on the first call")}</h2>
       <p>{L("(Por favor, llamadme.)", "(Please call me.)")}</p>
     </div>
@@ -767,7 +759,6 @@ def index():
 <section class="section section--contact" id="contacto" aria-labelledby="contact-title" data-cta-hide>
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <span class="num">06</span>
       <h2 id="contact-title">{L("Hablemos", "Let's talk")}</h2>
       <p>{L("Cuéntame qué buscas: un puesto, un proyecto o una duda sobre algo de aquí.", "Tell me what you're after: a role, a project, or a question about something here.")}</p>
     </div>
@@ -924,7 +915,6 @@ def ia():
         title_en="Applied AI",
         h1=L("Yo dirijo, la IA ejecuta y yo verifico", "I direct, AI executes and I verify"),
         lede=L("Cómo trabajo con IA de verdad: mi llavero NFC, que es el proyecto en 3D del que más orgulloso estoy, lo que se me rompió por el camino y tres webs que ya están funcionando.", "How I actually work with AI: my NFC keyring, the 3D project I'm proudest of, what broke along the way and three websites that are already live."),
-        eyebrow=L("Cómo trabajo · IA aplicada", "How I work · Applied AI"),
         facts=[("Método", "Method", L("Dirijo · ejecuta · verifico", "Direct · execute · verify")),
                ("Herramientas", "Tools", "Claude Code · Autodesk Fusion · Python · Bambu Studio"),
                ("Impresora", "Printer", "Bambu Lab A1 + AMS Lite"),
@@ -946,7 +936,7 @@ def ia():
 # =====================================================================
 # CASE STUDY helper
 # =====================================================================
-def case_page(*, scripts=(), file, title, h1, lede, eyebrow, facts, cover, toc, body, prev, nxt, desc_es, desc_en, title_en, extra_ld=None, lightbox_on=False, crumb_parent=("Proyectos", "Work", "index.html#trabajo"), nav="work"):
+def case_page(*, scripts=(), file, title, h1, lede, facts, cover, toc, body, prev, nxt, desc_es, desc_en, title_en, extra_ld=None, lightbox_on=False, crumb_parent=("Proyectos", "Work", "index.html#trabajo"), nav="work"):
     crumbs = [("Inicio", "Home", "index.html"), crumb_parent, (title, title, file)]
     art = {
         "@type": "CreativeWork",
@@ -973,7 +963,6 @@ def case_page(*, scripts=(), file, title, h1, lede, eyebrow, facts, cover, toc, 
     out += f"""<main id="main" tabindex="-1">
 {breadcrumbs(crumbs)}
 <header class="case-hero wrap">
-  <p class="eyebrow" data-enter style="--i:0">{eyebrow}</p>
   <h1 class="display" data-enter style="--i:1">{h1}</h1>
   <p class="lede" data-enter style="--i:2">{lede}</p>
   <dl class="facts" data-enter style="--i:3">{facts_html}</dl>
@@ -1026,7 +1015,7 @@ def tfg():
 
 <section id="arquitectura" data-reveal>
   <h2>{L("La arquitectura", "The architecture")}</h2>
-  {L("La dGPU renderiza el juego en pequeño; el frame viaja una sola vez por el bus PCIe hasta la memoria principal y la iGPU, que comparte esa memoria con la CPU, lo reconstruye a resolución completa. El jugador solo ve la reconstrucción.", "The dGPU renders the game small; the frame crosses the PCIe bus once into main memory, and the iGPU — which shares that memory with the CPU — rebuilds it at full resolution. The player only sees the reconstruction.", "p")}
+  {L("La dGPU renderiza el juego en pequeño; el frame viaja una sola vez por el bus PCIe hasta la memoria principal y la iGPU, que comparte esa memoria con la CPU, lo reconstruye a resolución completa. El jugador solo ve la reconstrucción.", "The dGPU renders the game small; the frame crosses the PCIe bus once into main memory, and the iGPU, which shares that memory with the CPU, rebuilds it at full resolution. The player only sees the reconstruction.", "p")}
   {fig("assets/img/work/tfg-arquitectura.webp", 1400, 842, "Diagrama de la arquitectura híbrida: la dGPU renderiza en pequeño, el frame pasa a la memoria compartida y la iGPU lo reconstruye con IA", "Hybrid architecture diagram: the dGPU renders small, the frame goes to shared memory and the iGPU rebuilds it with AI", "Figura 3.1 de la memoria: reparto de tareas entre CPU, iGPU y dGPU.", "Figure 3.1 from the thesis: how work is split between CPU, iGPU and dGPU.", zoom="assets/img/work/tfg-arquitectura.webp")}
 </section>
 
@@ -1058,7 +1047,7 @@ def tfg():
     <li><b>&lt;1&nbsp;ms</b>{L("para capturar y mover cada frame: menos del 3&nbsp;% del retardo.", "to capture and move each frame: under 3% of the latency.")}</li>
   </ul>
   {fig("assets/img/work/tfg-fps-x3.webp", 1040, 650, "Gráfica de FPS del juego según la resolución de entrada con escala x3: la híbrida se mantiene arriba mientras la dedicada y la nativa caen", "Game FPS by input resolution at x3: hybrid stays on top while dedicated and native drop", "FPS del juego con escala x3: híbrida (IA en iGPU), dedicada (IA en dGPU) y render nativo.", "Game FPS at x3 scale: hybrid (AI on iGPU), dedicated (AI on dGPU) and native render.", zoom="assets/img/work/tfg-fps-x3.webp")}
-  {L("La clave está en un experimento de carga: con la dGPU libre, la inferencia allí es 2,5 veces más rápida que en la iGPU. Pero cuando la dGPU está ocupada renderizando, su tiempo se triplica (de 4,1 a 11,1 ms) mientras la iGPU sigue estable. La ventaja no es que la iGPU sea más rápida: es que libera a la dGPU justo cuando más falta hace.", "The key is a load experiment: with the dGPU free, inference there is 2.5× faster than on the iGPU. But once the dGPU is busy rendering, its time triples (4.1 → 11.1 ms) while the iGPU stays flat. The win isn't that the iGPU is faster — it's that it frees the dGPU exactly when it's needed.", "p")}
+  {L("La clave está en un experimento de carga: con la dGPU libre, la inferencia allí es 2,5 veces más rápida que en la iGPU. Pero cuando la dGPU está ocupada renderizando, su tiempo se triplica (de 4,1 a 11,1 ms) mientras la iGPU sigue estable. La ventaja no es que la iGPU sea más rápida: es que libera a la dGPU justo cuando más falta hace.", "The key is a load experiment: with the dGPU free, inference there is 2.5× faster than on the iGPU. But once the dGPU is busy rendering, its time triples (4.1 → 11.1 ms) while the iGPU stays flat. The win isn't that the iGPU is faster. It's that it frees the dGPU exactly when it's needed.", "p")}
   <h3>{L("Modos de calidad", "Quality modes")}</h3>
   {L("Como en DLSS, el sistema ofrece tres preajustes (salida 1080p):", "Like DLSS, the system offers three presets (1080p output):", "p")}
   <table class="modes">
@@ -1084,7 +1073,6 @@ def tfg():
         title_en="Thesis: AI super-resolution",
         h1=L("Reescalar juegos con IA usando la GPU que nadie usa", "Upscaling games with AI on the GPU nobody uses"),
         lede=L("Trabajo de Fin de Grado: un sistema híbrido dGPU + iGPU que reconstruye cada frame a resolución completa en tiempo real, sin modificar el juego. Nota: 10 con mención a Matrícula de Honor.", "Bachelor's thesis: a hybrid dGPU + iGPU system that rebuilds every frame at full resolution in real time, without modifying the game. Graded 10/10 with distinction."),
-        eyebrow=L("Caso de estudio · Investigación", "Case study · Research"),
         facts=[("Periodo", "Period", L("Mar 2025 – Jul 2026", "Mar 2025 – Jul 2026")), ("Tipo", "Type", L("TFG · Universidad de Alicante", "Thesis · Univ. of Alicante")), ("Resultado", "Result", L("10 · Matrícula de Honor", "10/10 · distinction")), ("Stack", "Stack", "C · Python · OpenGL/GLX · OpenVINO · ONNX Runtime · Linux")],
         cover=cover,
         toc=[("problema", "El problema", "The problem"), ("arquitectura", "La arquitectura", "The architecture"), ("sistema", "Cómo funciona", "How it works"), ("resultados", "Qué salió", "Results"), ("aprendido", "Lo que me llevo", "Takeaways")],
@@ -1134,7 +1122,6 @@ def castle():
         title_en="Castle of Shadows",
         h1="Castle of Shadows",
         lede=L("Un juego 3D de acción y mazmorras sobre un motor propio en C++. Coordiné al equipo, programé el motor y sacamos el producto adelante.", "A 3D action/dungeon game on an in-house C++ engine. I led the team, programmed the engine and we shipped the product."),
-        eyebrow=L("Caso de estudio · Videojuego en equipo", "Case study · Team game"),
         facts=[("Año", "Year", "2025–2026"), ("Equipo", "Team", "Zero Studios"), ("Rol", "Role", L("Coordinación · programación del motor", "Team lead · engine programming")), ("Stack", "Stack", "C++ · OpenGL · raylib")],
         cover=cover,
         toc=[("proyecto", "El proyecto", "The project"), ("rol", "Mi papel", "My role"), ("leccion", "Por qué lo cuento", "Why it matters")],
@@ -1241,7 +1228,6 @@ def tower():
         title_en="Tower Hero",
         h1="Tower Hero",
         lede=L("Un tower defense para Game Boy escrito en ensamblador Z80 por un equipo de tres. Entrada oficial de GBRetroDev'25: Heroes of ASM 2.", "A Game Boy tower defense written in Z80 assembly by a team of three. Official entry to GBRetroDev'25: Heroes of ASM 2."),
-        eyebrow=L("Caso de estudio · Game Boy", "Case study · Game Boy"),
         facts=[("Año", "Year", "2025"), ("Rol", "Role", L("PM · programación", "PM · programming")), ("Equipo", "Team", "PocketBoy (3) · Game Boy"), ("Stack", "Stack", L("Ensamblador Z80", "Z80 assembly"))],
         cover=cover,
         toc=[("juego", "El juego", "The game"), ("jugar", "Juégalo aquí", "Play it here"), ("restricciones", "Programar para Game Boy", "Game Boy constraints"), ("concurso", "GBRetroDev'25", "GBRetroDev'25")],
@@ -1305,7 +1291,6 @@ def interiorismo():
         file="interiorismo.html", title="Un interior dentro del Taj Mahal", title_en="An interior inside the Taj Mahal",
         h1=L("Un interior dentro del Taj Mahal", "An interior inside the Taj Mahal"),
         lede=L("Modelado e iluminación de un escenario ficticio, de día y de noche.", "Modelling and lighting a fictional set, by day and by night."),
-        eyebrow=L("Proyecto 3D · Blender", "3D project · Blender"),
         facts=[("Año", "Year", "2023"), ("Tipo", "Type", L("Individual · asignatura", "Solo · coursework")), ("Trabajo", "Work", L("Modelado, materiales, luz", "Modelling, materials, lighting")), ("Stack", "Stack", "Blender")],
         cover=cover, toc=[("idea", "La idea", "The idea"), ("dia", "De día", "Daytime"), ("noche", "De noche", "Night")], body=body,
         prev=("scripting.html", L("Lluvia procedural", "Procedural rain")), nxt=("animation.html", "O.V.O."),
@@ -1344,7 +1329,6 @@ def animation():
         file="animation.html", title="O.V.O., un robot en la Luna", title_en="O.V.O., a robot on the Moon",
         h1=L("O.V.O., un robot en la Luna", "O.V.O., a robot on the Moon"),
         lede=L("Modelado, rigging y animación de un robot cuadrúpedo con un poco de historia detrás.", "Modelling, rigging and animating a four-legged robot, with a bit of a story."),
-        eyebrow=L("Proyecto 3D · Animación", "3D project · Animation"),
         facts=[("Año", "Year", "2023"), ("Tipo", "Type", L("Individual · asignatura", "Solo · coursework")), ("Trabajo", "Work", L("Modelado, rigging, animación", "Modelling, rigging, animation")), ("Stack", "Stack", "Blender")],
         cover=cover, toc=[("video", "El vídeo", "The video"), ("informe", "Informe de misión", "Mission report"), ("renders", "Renders", "Renders")], body=body,
         prev=("interiorismo.html", L("Taj Mahal", "Taj Mahal")), nxt=("scripting.html", L("Lluvia procedural", "Procedural rain")),
@@ -1384,7 +1368,6 @@ def scripting():
         file="scripting.html", title="Lluvia procedural en Blender", title_en="Procedural rain in Blender",
         h1=L("Lluvia procedural en Blender", "Procedural rain in Blender"),
         lede=L("Un script en Python que genera una escena de lluvia editable.", "A Python script that generates an editable rain scene."),
-        eyebrow=L("Proyecto 3D · Scripting", "3D project · Scripting"),
         facts=[("Año", "Year", "2023"), ("Tipo", "Type", L("Individual · asignatura", "Solo · coursework")), ("Trabajo", "Work", L("Scripting, escena", "Scripting, scene")), ("Stack", "Stack", "Python · Blender")],
         cover=cover, toc=[("script", "Qué hace", "What it does"), ("control", "Movimiento y luz", "Motion and light"), ("descargas", "Descargas", "Downloads")], body=body,
         prev=("animation.html", "O.V.O."), nxt=("interiorismo.html", L("Taj Mahal", "Taj Mahal")),
@@ -1399,12 +1382,12 @@ def scripting():
 # =====================================================================
 def archive():
     files = [
-        ("doc", "PDF", "CV — Octavio Gregorio", "Currículum actualizado (2026).", "Updated CV (2026).", [("cv_octavio_gregorio.pdf", "Descargar", "Download", True)]),
-        ("doc", "PDF", "TFG — Sistema híbrido GPU", "Memoria completa en el repositorio de la UA.", "Full thesis on the University of Alicante repository.", [("https://hdl.handle.net/10045/170538", "Abrir", "Open", False)]),
+        ("doc", "PDF", "CV · Octavio Gregorio", "Currículum actualizado (2026).", "Updated CV (2026).", [("cv_octavio_gregorio.pdf", "Descargar", "Download", True)]),
+        ("doc", "PDF", "TFG · Sistema híbrido GPU", "Memoria completa en el repositorio de la UA.", "Full thesis on the University of Alicante repository.", [("https://hdl.handle.net/10045/170538", "Abrir", "Open", False)]),
         ("page", "WEB", "Tower Hero", "Caso de estudio con capturas y gameplay.", "Case study with screenshots and gameplay.", [("tower-hero.html", "Ver", "View", False)]),
         ("page", "WEB", "Castle of Shadows", "Caso de estudio del juego con motor propio.", "Case study of the in-house engine game.", [("castle-of-shadows.html", "Ver", "View", False)]),
-        ("page", "WEB", "Taj Mahal — interiorismo", "Renders de día y de noche.", "Day and night renders.", [("interiorismo.html", "Ver", "View", False)]),
-        ("page", "WEB", "O.V.O. — animación", "Vídeo y renders del robot.", "Robot video and renders.", [("animation.html", "Ver", "View", False)]),
+        ("page", "WEB", "Taj Mahal · interiorismo", "Renders de día y de noche.", "Day and night renders.", [("interiorismo.html", "Ver", "View", False)]),
+        ("page", "WEB", "O.V.O. · animación", "Vídeo y renders del robot.", "Robot video and renders.", [("animation.html", "Ver", "View", False)]),
         ("page", "WEB", "Lluvia procedural", "Vídeos del script en acción.", "Videos of the script in action.", [("scripting.html", "Ver", "View", False)]),
         ("code", "PY", "Simulador_Lluvia.py", "Script de Python que genera la lluvia en Blender.", "Python script that generates the rain in Blender.", [("proyectos/script_blend/Simulador_Lluvia.py", "Descargar", "Download", True)]),
         ("code", "BLEND", "Escena.blend", "Escena de Blender lista para abrir.", "Blender scene ready to open.", [("proyectos/script_blend/Escena.blend", "Descargar", "Download", True)]),
@@ -1414,8 +1397,8 @@ def archive():
         ("media", "MP4", "Demo lluvia · iluminación", "Variaciones de luz.", "Lighting variations.", [("assets/media/lluvia-0004.mp4", "Ver", "Watch", False)]),
         ("code", "RBXL", "Robot.rbxl", "Archivo del robot para Roblox Studio.", "Robot file for Roblox Studio.", [("proyectos/anim_blend/Robot.rbxl", "Descargar", "Download", True)]),
         ("doc", "TXT", "Video.txt", "Notas del bloque de animación.", "Notes for the animation block.", [("proyectos/anim_blend/Video.txt", "Abrir", "Open", False)]),
-        ("code", "ZIP", "Sunegami — WEB.zip", "Proyecto web de Sunegami, comprimido.", "Sunegami web project, zipped.", [("proyectos/WEB.zip", "Descargar", "Download", True)]),
-        ("media", "YT", "2Dymiros — gameplay", "Juego de cartas en C++.", "Card game in C++.", [("https://youtu.be/JT4wM71QWTo", "Ver", "Watch", False)]),
+        ("code", "ZIP", "Sunegami · WEB.zip", "Proyecto web de Sunegami, comprimido.", "Sunegami web project, zipped.", [("proyectos/WEB.zip", "Descargar", "Download", True)]),
+        ("media", "YT", "2Dymiros · gameplay", "Juego de cartas en C++.", "Card game in C++.", [("https://youtu.be/JT4wM71QWTo", "Ver", "Watch", False)]),
         ("media", "YT", "Cortometraje", "Postproducción digital en DaVinci Resolve.", "Post-production in DaVinci Resolve.", [("https://youtu.be/HxZO4kSogeQ", "Ver", "Watch", False)]),
     ]
     rows = []
@@ -1441,7 +1424,6 @@ def archive():
     out += f"""<main id="main" tabindex="-1">
 {breadcrumbs([("Inicio", "Home", "index.html"), ("Archivo", "Archive", "elements.html")])}
 <section class="simple wrap" style="padding-top:32px">
-  <p class="eyebrow" data-enter style="--i:0">{L("Archivo", "Archive")}</p>
   <h1 class="display" data-enter style="--i:1">{L("Todo lo demás", "Everything else")}</h1>
   <p class="lede" data-enter style="--i:2">{L("Ficheros, entregas y proyectos antiguos en un solo sitio. Busca o filtra por tipo.", "Files, coursework and older projects in one place. Search or filter by type.")}</p>
   <div data-enter style="--i:3;margin-top:40px">
@@ -1545,7 +1527,6 @@ def privacidad():
     out += f"""<main id="main" tabindex="-1">
 {breadcrumbs([("Inicio", "Home", "index.html"), ("Privacidad", "Privacy", "privacidad.html")])}
 <section class="simple wrap" style="padding-top:32px">
-  <p class="eyebrow">{L("Legal", "Legal")}</p>
   <h1 class="display">{L("Privacidad", "Privacy")}</h1>
   <p class="lede">{L("Versión corta: esta web no recoge datos.", "Short version: this site collects no data.")}</p>
   <div class="prose legal" style="margin-top:40px">
@@ -1575,11 +1556,10 @@ def notfound():
 <section class="simple wrap">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:48px;align-items:center">
     <div>
-      <p class="eyebrow" data-enter style="--i:0">Error 404</p>
       <h1 class="display" data-enter style="--i:1">{L("Esta sala del castillo no existe.", "This room of the castle doesn't exist.")}</h1>
       <p class="lede" data-enter style="--i:2">{L("Puede que el enlace esté roto o que la página se haya movido con el rediseño. Estos caminos sí llevan a algún sitio:", "The link may be broken or the page moved during the redesign. These paths do lead somewhere:")}</p>
       <div class="actions" data-enter style="--i:3">
-        <a class="btn btn--primary" href="index.html">{L("Ir al inicio", "Go home")}{icon("arrow", "arrow")}</a>
+        <a class="btn btn--primary" href="index.html">{L("Ir al inicio", "Go home")}</a>
         <a class="btn" href="index.html#trabajo">{L("Ver proyectos", "See work")}</a>
         <a class="btn" href="index.html#contacto">{L("Contactar", "Contact")}</a>
       </div>

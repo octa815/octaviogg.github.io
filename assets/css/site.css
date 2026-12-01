@@ -1917,6 +1917,9 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
 }
 .hero .proof { position: relative; z-index: 1; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .hero .proof strong { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+/* El 10 con Matrícula de Honor es el dato que más pesa */
+.hero .proof { grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr)); align-items: end; }
+.hero .proof li:first-child strong { font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1; color: var(--accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   html.js .hero-name[data-enter] { opacity: 1; transform: none; animation: none; }
@@ -1951,6 +1954,8 @@ body.gb-in-view .to-top { opacity: 0; pointer-events: none; }
   }
   .hero .proof li:first-child { border-left: 0; padding-left: 0; }
   .hero .proof strong { font-size: 1.35rem; }
+  .hero .proof li:first-child { flex-basis: min(70vw, 260px); }
+  .hero .proof li:first-child strong { font-size: 2.4rem; }
 }
 
 /* Ticker */

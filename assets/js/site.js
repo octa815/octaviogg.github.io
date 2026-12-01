@@ -13,6 +13,8 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Declared up here: applyLang() runs before the theme section and calls syncThemeLabel()
+  const themeMeta = $('meta[name="theme-color"]');
 
   // ---- Strings used from JS ----------------------------------------------
   const T = {
@@ -75,7 +77,6 @@
   else $$("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === "es")));
 
   // ---- Theme --------------------------------------------------------------
-  const themeMeta = $('meta[name="theme-color"]');
   function syncThemeLabel() {
     const dark = root.dataset.theme === "dark";
     $$(".theme-toggle").forEach((b) => {

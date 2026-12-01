@@ -629,6 +629,16 @@ def index():
       </div>
     </a>
 
+    <a class="case-card case-card--wide" href="tienda-filamentos.html" data-reveal>
+      <div class="case-media skel">{pic("tienda-filamentos-buscador", "Buscador de la tienda de filamentos corrigiendo «sedda plta» y mostrando cinco filamentos de seda plata con precio y stock", "The filament shop's search correcting “sedda plta” and showing five silver silk filaments with price and stock", 800, 500, "(max-width: 760px) 100vw, 620px")}</div>
+      <div class="case-body">
+        <p class="case-kicker"><span>2026</span><span>{L("Propuesta propia", "Own proposal")}</span><span>{L("Web y datos", "Web & data")}</span></p>
+        <h3 class="case-title">{L("Una tienda de filamentos sin esperas", "A filament shop with no waiting")}</h3>
+        <p class="case-desc">{L("Rehíce por mi cuenta la web de una tienda de filamento 3D, con su aspecto y su catálogo. Buscar pasa de 2,6–4 s a menos de 15 ms, y entiende las erratas.", "On my own initiative I rebuilt the website of a 3D-filament shop, keeping its look and catalogue. Search goes from 2.6–4 s to under 15 ms, and it understands typos.")}</p>
+        <span class="case-more">{L("Leer el caso", "Read the case study")}</span>
+      </div>
+    </a>
+
     <div class="ai-grid">
       {webs}
     </div>
@@ -1380,6 +1390,70 @@ def scripting():
 # =====================================================================
 # Archive
 # =====================================================================
+# =====================================================================
+# TIENDA DE FILAMENTOS (propuesta, sin el nombre de la tienda)
+# =====================================================================
+def tienda():
+    def shot(name, alt_es, alt_en, cap_es, cap_en):
+        return fig(f"assets/img/work/{name}-800.webp", 800, 500, alt_es, alt_en, cap_es, cap_en, zoom=f"assets/img/work/{name}-1600.webp")
+    body = f"""
+<section id="idea" data-reveal>
+  <h2>{L("Por qué la hice", "Why I built it")}</h2>
+  {L("Compro el filamento en una tienda online pequeña. Sus páginas cargan bien, pero el buscador tarda entre 2,6 y 4 segundos y, si escribes con una errata, no encuentra nada.", "I buy my filament from a small online shop. Its pages load fine, but the search takes 2.6 to 4 seconds and finds nothing if you make a typo.", "p")}
+  {L("Quise ver hasta dónde se podía llegar sin cambiarles nada de fondo. Mismo aspecto, mismos productos y mismos precios, pero sin esperas. La hice por mi cuenta y se la presenté al dueño.", "I wanted to see how far it could go without changing anything underneath. Same look, same products and same prices, but no waiting. I built it on my own and showed it to the owner.", "p")}
+</section>
+
+<section id="buscador" data-reveal>
+  <h2>{L("Un buscador que entiende las erratas", "A search that understands typos")}</h2>
+  {L("Busca mientras escribes y enseña la foto, el precio y el stock. Si escribes «sedda plta», entiende «seda plata». Se maneja con el teclado y propone filtros.", "It searches as you type and shows the photo, price and stock. Type “sedda plta” and it understands “seda plata” (silk silver). It works from the keyboard and suggests filters.", "p")}
+  {shot("tienda-filamentos-buscador", "Buscador desplegado con «sedda plta»: avisa de que ha corregido la errata y lista cinco filamentos de seda plata con precio, precio por kilo y stock", "Search dropdown for “sedda plta”: it says it corrected the typo and lists five silver silk filaments with price, price per kilo and stock", "Con la errata «sedda plta» encuentra los 5 filamentos de seda plata en 2,1 ms.", "With the typo “sedda plta” it finds the 5 silver silk filaments in 2.1 ms.")}
+  {L("En el inicio hay un campo «¿Qué vas a imprimir?». Frases como «PLA gris mate barato para figuras» se convierten en filtros, con reglas o con un modelo de IA que corre en el propio ordenador.", "The home page has a “What are you printing?” box. Phrases like “cheap matte grey PLA for figures” turn into filters, using rules or an AI model that runs on the computer itself.", "p")}
+</section>
+
+<section id="velocidad" data-reveal>
+  <h2>{L("Medido, no prometido", "Measured, not promised")}</h2>
+  {L("Medí las dos webs el 8 de noviembre de 2026. Cambiar de página o filtrar tarda entre 3 y 35 ms, frente a 0,15–0,5 s de la tienda actual con sus páginas en caché. Buscar tarda entre 4 y 15 ms, frente a 2,6–4 s.", "I measured both sites on 8 November 2026. Changing page or filtering takes 3 to 35 ms, against 0.15–0.5 s on the current shop with its pages cached. Searching takes 4 to 15 ms, against 2.6–4 s.", "p")}
+  {L("La diferencia está en que el catálogo entero, 794 productos, llega con la página. A partir de ahí no hay que volver a preguntar al servidor.", "The difference is that the whole catalogue, 794 products, arrives with the page. From then on there's no need to ask the server again.", "p")}
+</section>
+
+<section id="ficha" data-reveal>
+  <h2>{L("Lo que le faltaba a cada producto", "What each product was missing")}</h2>
+  {L("Cada producto enseña los demás colores de su gama, y se salta de uno a otro al instante. El precio por kilo aparece en todas las bobinas y se puede ordenar por él. La ficha técnica (temperaturas, diámetro, tolerancia) sale de la descripción y se resume arriba.", "Each product shows the other colours in its range, and you jump between them instantly. Price per kilo appears on every spool and you can sort by it. The spec sheet (temperatures, diameter, tolerance) is pulled from the description and summarised at the top.", "p")}
+  {shot("tienda-filamentos-ficha", "Ficha de un PLA mate gris: foto, precio, precio por kilo, los colores de la misma gama y una rejilla con temperaturas, diámetro, tolerancia y velocidad", "Product page for a grey matte PLA: photo, price, price per kilo, the colours in the same range and a grid with temperatures, diameter, tolerance and speed", "La ficha, con los colores de la gama (los agotados, tachados) y los datos clave.", "The product page, with the colours in the range (sold-out ones crossed out) and the key specs.")}
+  {L("Los filtros dicen cuántos productos quedan antes de pulsarlos. En el móvil van en un panel desde abajo.", "Filters show how many products are left before you tap them. On mobile they open in a panel from the bottom.", "p")}
+  {shot("tienda-filamentos-listado", "Listado filtrado por acabado mate y color gris: tres filamentos, y a la izquierda los filtros de material, acabado y color con su recuento", "Listing filtered by matte finish and grey colour: three filaments, with material, finish and colour filters and their counts on the left", "Mate y gris dejan 3 productos. Cada filtro dice cuántos hay.", "Matte and grey leave 3 products. Every filter shows how many there are.")}
+  {fig("assets/img/work/tienda-filamentos-movil.webp", 600, 1298, "La tienda en el móvil: listado de filamentos en stock ordenado por precio por kilo, en dos columnas", "The shop on a phone: in-stock filaments sorted by price per kilo, in two columns", "En el móvil, ordenado por precio por kilo.", "On a phone, sorted by price per kilo.", cls="narrow")}
+</section>
+
+<section id="datos" data-reveal>
+  <h2>{L("De dónde salen los datos", "Where the data comes from")}</h2>
+  {L("Un script en Python descarga el catálogo de la API pública de la tienda, que usa WooCommerce. Son unas doce peticiones, con pausas entre ellas. Después lo ordena por material, acabado, color y marca, y calcula el precio por kilo.", "A Python script downloads the catalogue from the shop's public API (it runs on WooCommerce). It takes about twelve requests, with pauses between them. Then it sorts everything by material, finish, colour and brand, and works out the price per kilo.", "p")}
+  {L("Al comparar cada descarga con la anterior sale la sección «Vuelven y bajan», con lo que ha vuelto a tener stock y lo que ha bajado de precio. El carrito funciona, pero el pago no cobra. En la versión real pasaría a la caja de la tienda.", "Comparing each download with the previous one gives the “Back and cheaper” section, with what's back in stock and what's dropped in price. The basket works, but checkout doesn't charge. In the real version it would hand over to the shop's own checkout.", "p")}
+</section>
+
+<section id="resultado" data-reveal>
+  <h2>{L("Cómo acabó", "How it ended")}</h2>
+  {L("Al dueño le gustó el buscador, pero de momento no va a cambiar su web. Por eso la enseño aquí sin el nombre de la tienda.", "The owner liked the search, but isn't changing the site for now. That's why I show it here without the shop's name.", "p")}
+  {L("La hice con ayuda de IA, como el resto de mis webs. Yo decidí qué medir y qué cambiar, y medí las dos webs antes de dar ninguna cifra. Sigo usándola para elegir el filamento que compro, porque es más rápida.", "I built it with the help of AI, like the rest of my websites. I decided what to measure and what to change, and I measured both sites before quoting any figure. I still use it to pick the filament I buy, because it's faster.", "p")}
+</section>
+"""
+    cover = f"""<div class="case-cover skel">{img("assets/img/work/tienda-filamentos-portada-1600.webp", "Inicio de la tienda de filamentos rediseñada: cabecera negra, menú con Outlet y «Vuelven y bajan», y el campo «¿Qué vas a imprimir?»", 1600, 800, eager=True, srcset=work("tienda-filamentos-portada"), sizes="(max-width: 1200px) 100vw, 1120px")}</div>"""
+    case_page(
+        file="tienda-filamentos.html", title="Una tienda de filamentos sin esperas", title_en="A filament shop with no waiting",
+        h1=L("Una tienda de filamentos sin esperas", "A filament shop with no waiting"),
+        lede=L("Propuesta de rediseño para una tienda online de filamento 3D. Mismo aspecto y mismo catálogo, pero cada página y cada búsqueda responden al momento.", "A redesign proposal for an online 3D-filament shop. Same look and same catalogue, but every page and every search responds straight away."),
+        facts=[("Año", "Year", "2026"), ("Tipo", "Type", L("Propuesta propia", "Own proposal")), ("Trabajo", "Work", L("Diseño, front-end y datos", "Design, front-end & data")), ("Stack", "Stack", "HTML · CSS · JavaScript · Python")],
+        cover=cover,
+        toc=[("idea", "Por qué la hice", "Why I built it"), ("buscador", "El buscador", "The search"), ("velocidad", "La velocidad", "Speed"), ("ficha", "Los productos", "Products"), ("datos", "Los datos", "The data"), ("resultado", "Cómo acabó", "How it ended")],
+        body=body,
+        prev=("ia.html", L("Cómo trabajo con IA", "How I work with AI")),
+        nxt=("tfg-superresolucion.html", L("TFG: superresolución", "Thesis: super-resolution")),
+        desc_es="Caso de estudio de Octavio Gregorio: propuesta de rediseño para una tienda online de filamento 3D. Búsqueda en menos de 15 ms que corrige erratas, filtros al instante y precio por kilo.",
+        desc_en="Case study by Octavio Gregorio: a redesign proposal for an online 3D-filament shop. Typo-tolerant search in under 15 ms, instant filters and price per kilo.",
+        lightbox_on=True,
+    )
+
+
 def archive():
     files = [
         ("doc", "PDF", "CV · Octavio Gregorio", "Currículum actualizado (2026).", "Updated CV (2026).", [("cv_octavio_gregorio.pdf", "Descargar", "Download", True)]),
@@ -1576,7 +1650,7 @@ def notfound():
 
 
 if __name__ == "__main__":
-    index(); ia(); tfg(); castle(); tower(); interiorismo(); animation(); scripting(); archive(); privacidad(); notfound()
+    index(); ia(); tfg(); castle(); tower(); tienda(); interiorismo(); animation(); scripting(); archive(); privacidad(); notfound()
     if ZH_MISSING:
         miss = os.path.join(os.path.dirname(ZH_PATH), "zh_missing.json")
         json.dump(ZH_MISSING, open(miss, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

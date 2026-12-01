@@ -310,4 +310,6 @@
     $(".close", lb).addEventListener("click", () => lb.close());
   }
 
+  // Everything is wired up: the head script's 4 s fallback can stand down.
+  root.setAttribute("data-ready", "");
 })();

@@ -13,7 +13,7 @@ LINKEDIN = "https://www.linkedin.com/in/octagg"
 GITHUB = "https://github.com/octa815"
 ITCH = "https://pocketboy-games.itch.io/towerhero"
 PHONE_WA = "34694455979"
-V = "20261109a"  # cache-busting for css/js
+V = "20261202a"  # cache-busting for css/js
 
 from urllib.parse import quote
 MSG_ES = "Hola Octavio, he visto tu portfolio y me encantaría contratarte ;)"
@@ -184,7 +184,7 @@ def head(*, path, title_es, title_en, desc_es, desc_en, ld_json="", robots="inde
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script>(function(){{var r=document.documentElement,s;try{{s=localStorage}}catch(e){{}}var t=s&&s.getItem('theme'),l=s&&s.getItem('lang');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(l==='en')r.lang='en';if(l==='zh')r.lang='zh-Hans';r.classList.add('js')}})()</script>
+<script>(function(){{var r=document.documentElement,s;try{{s=localStorage}}catch(e){{}}var t=s&&s.getItem('theme'),l=s&&s.getItem('lang');r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(l==='en')r.lang='en';if(l==='zh')r.lang='zh-Hans';r.classList.add('js');setTimeout(function(){{if(!r.hasAttribute('data-ready'))r.classList.remove('js')}},4000)}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
